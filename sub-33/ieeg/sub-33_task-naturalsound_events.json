@@ -1,0 +1,12 @@
+{
+  "stimulus_rank": {
+    "Description": "Position of the stimulus in the authors' ascending voice-likeness order."
+  },
+  "voice_likeness_rating": {
+    "Description": "Group voice-likeness rating of the stimulus (source ratings_*_sort)."
+  },
+  "epoch_start_s": {
+    "Description": "Time of the epoch's first sample relative to stimulus onset.",
+    "Units": "s"
+  }
+}

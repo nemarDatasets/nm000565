@@ -1,0 +1,32 @@
+{
+  "Name": "s500-generic-11: Repeat-averaged intracranial LFP to synthetic voices and natural sounds (Hect et al., 2026, Current Biology) - derivative",
+  "BIDSVersion": "1.10.0",
+  "DatasetType": "derivative",
+  "License": "CC-BY-4.0",
+  "Authors": [
+    "Hect et al. (2026); see the Zenodo record"
+  ],
+  "HowToAcknowledge": "Cite Hect et al. (2026) Current Biology, 'Acoustic regularities define perceptual and cortical representations of voice-likeness', and Zenodo doi:10.5281/zenodo.20599001.",
+  "ReferencesAndLinks": [
+    "https://doi.org/10.5281/zenodo.20599001"
+  ],
+  "EthicsApprovals": [
+    "Collected under the source study's approval (see the article)"
+  ],
+  "GeneratedBy": [
+    {
+      "Name": "Hect et al. 2026 preprocessing",
+      "Description": "Preprocessed iEEG LFP data. data_matrix: [nTimepoints x nChannels x nStimuli] at 200 Hz. Baseline normalized (z-score, -500 to 0 ms), repeat-averaged, and sorted by ascending voice-likeness rating."
+    },
+    {
+      "Name": "go14_g11_convert.py",
+      "Description": "Per-patient split of the authors' matrices into BrainVision float32 epochs (values unchanged); code in code/."
+    }
+  ],
+  "SourceDatasets": [
+    {
+      "DOI": "doi:10.5281/zenodo.20599001",
+      "URL": "https://zenodo.org/records/20599001"
+    }
+  ]
+}

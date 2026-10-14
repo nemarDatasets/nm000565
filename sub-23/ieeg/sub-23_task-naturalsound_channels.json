@@ -1,0 +1,8 @@
+{
+  "hemisphere": {
+    "Description": "Hemisphere flag from the source variable is_L_* (L = left, R = right)."
+  },
+  "hcpex_parcel": {
+    "Description": "Parcel label per contact from the source chan_roi_matrix (second row), as released by the authors."
+  }
+}

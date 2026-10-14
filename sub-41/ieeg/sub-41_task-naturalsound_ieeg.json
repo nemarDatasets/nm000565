@@ -1,0 +1,13 @@
+{
+  "TaskName": "naturalsound",
+  "SamplingFrequency": 200.0,
+  "PowerLineFrequency": "n/a",
+  "SoftwareFilters": "n/a",
+  "iEEGReference": "n/a",
+  "RecordingType": "epoched",
+  "EpochLength": 2.805,
+  "RecordingDuration": 403.92,
+  "SEEGChannelCount": 24,
+  "ECOGChannelCount": 0,
+  "Notes": "DERIVATIVE, not raw data: Preprocessed iEEG LFP data. data_matrix: [nTimepoints x nChannels x nStimuli] at 200 Hz. Baseline normalized (z-score, -500 to 0 ms), repeat-averaged, and sorted by ascending voice-likeness rating. Each epoch = one stimulus's repeat-average (561 samples, -0.9..1.9 s rel. stimulus per the source 't' vector), stimuli in the authors' rating-sorted order. Values are unitless z-scores (n/a units in channels.tsv)."
+}
