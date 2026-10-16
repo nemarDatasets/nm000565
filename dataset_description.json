@@ -1,5 +1,5 @@
 {
-  "Name": "s500-generic-11: Repeat-averaged intracranial LFP to synthetic voices and natural sounds (Hect et al., 2026, Current Biology) - derivative",
+  "Name": "Hect-2026-voice-10.1016/j.cub.2026.07.063",
   "BIDSVersion": "1.10.0",
   "DatasetType": "derivative",
   "License": "CC-BY-4.0",
