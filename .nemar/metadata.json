@@ -1,9 +1,34 @@
 {
   "version": "2.0",
   "pipeline_stage": "enriched",
+  "title": "Hect-2026-voice-10.1016/j.cub.2026.07.063",
+  "description": "Derivative intracranial EEG (iEEG) dataset accompanying a study of how acoustic regularities define perceptual and cortical representations of voice-likeness. It provides baseline-normalised (z-score, -500 to 0 ms), repeat-averaged local field potentials at 200 Hz for synthetic voices and natural sounds. The data are derivative stimulus averages, not raw or per-trial recordings. Stimulus averages are sorted by ascending voice-likeness rating and split per patient (42 patients) from the authors' pooled matrices.",
+  "methods_description": "Local field potentials were recorded intracranially and baseline-normalised (z-score, -500 to 0 ms), averaged across repeats, and sorted by voice-likeness rating for two tasks (synthetic voices and natural sounds). The pooled channel matrices were split per patient and converted to BrainVision float32 epochs with values unchanged.",
+  "license": "CC-BY-4.0",
+  "dataset_type": "derivative",
   "authors": {
     "Hect et al. (2026); see the Zenodo record": {}
   },
+  "keywords": [
+    {
+      "term": "intracranial EEG"
+    },
+    {
+      "term": "voice-likeness"
+    },
+    {
+      "term": "auditory cortex"
+    },
+    {
+      "term": "local field potentials"
+    },
+    {
+      "term": "voice perception"
+    },
+    {
+      "term": "acoustic regularities"
+    }
+  ],
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.20599001",
@@ -19,16 +44,18 @@
       "identifier": "https://nemar.org/dataset/nm000565",
       "identifier_type": "URL",
       "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "10.1016/j.cub.2026.07.063",
+      "identifier_type": "DOI",
+      "relation_type": "References"
     }
   ],
-  "title": "s500-generic-11: Repeat-averaged intracranial LFP to synthetic voices and natural sounds (Hect et al., 2026, Current Biology) - derivative",
-  "license": "CC-BY-4.0",
-  "dataset_type": "derivative",
   "resource_type_general": "Dataset",
+  "resource_type_specific": "iEEG Dataset",
   "modalities": [
     "ieeg"
   ],
-  "resource_type_specific": "iEEG Dataset",
   "sizes": [
     "3.95 GB (114 files)"
   ],
@@ -39,48 +66,8 @@
     ".py",
     ".tsv",
     ".vhdr",
-    ".vmrk"
+    ".vmrk",
+    ".yml"
   ],
-  "description": "A derivative BIDS dataset of repeat-averaged intracranial local field potentials recorded from 42 patients while they listened to synthetic voices (task synthvoice) and natural sounds (task naturalsound). The data are baseline-normalised (z-score, -500 to 0 ms) responses sampled at 200 Hz. Values are unitless z-scores, not voltages. Stimuli are sorted by ascending voice-likeness rating. It accompanies a study of how acoustic regularities define perceptual and cortical representations of voice-likeness.",
-  "methods_description": "Source LFP matrices (timepoints x channels x stimuli) were baseline z-scored (-500 to 0 ms), averaged across repeats, and sorted by voice-likeness rating. They were then split per patient and converted to BrainVision float32 epochs with values unchanged. Channel ROI labels and hemisphere flags were retained from the source.",
-  "keywords": [
-    {
-      "term": "intracranial EEG"
-    },
-    {
-      "term": "local field potentials"
-    },
-    {
-      "term": "voice perception"
-    },
-    {
-      "term": "voice-likeness"
-    },
-    {
-      "term": "auditory cortex"
-    },
-    {
-      "term": "synthetic voices"
-    },
-    {
-      "term": "natural sounds"
-    },
-    {
-      "term": "Auditory Perception",
-      "subject_scheme": "MeSH"
-    },
-    {
-      "term": "Electrocorticography",
-      "subject_scheme": "MeSH"
-    },
-    {
-      "term": "Voice",
-      "subject_scheme": "MeSH"
-    },
-    {
-      "term": "Auditory Cortex",
-      "subject_scheme": "MeSH"
-    }
-  ],
-  "source_hash": "ae1891f200eb13ed7aa638143ff81204023ba632205304dca366ec8cff36acc0"
+  "source_hash": "c524fccca505e897b9f1f0d860dbad1668b4d79f421bc3bead1c859ffded6467"
 }
