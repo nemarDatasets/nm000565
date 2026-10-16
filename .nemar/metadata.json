@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "enriched",
-  "title": "Hect-2026-voice-10.1016/j.cub.2026.07.063",
-  "description": "Derivative intracranial EEG (iEEG) dataset accompanying a study of how acoustic regularities define perceptual and cortical representations of voice-likeness. It provides baseline-normalised (z-score, -500 to 0 ms), repeat-averaged local field potentials at 200 Hz for synthetic voices and natural sounds. The data are derivative stimulus averages, not raw or per-trial recordings. Stimulus averages are sorted by ascending voice-likeness rating and split per patient (42 patients) from the authors' pooled matrices.",
-  "methods_description": "Local field potentials were recorded intracranially and baseline-normalised (z-score, -500 to 0 ms), averaged across repeats, and sorted by voice-likeness rating for two tasks (synthetic voices and natural sounds). The pooled channel matrices were split per patient and converted to BrainVision float32 epochs with values unchanged.",
+  "title": "Voice-likeness: repeat-averaged intracranial LFP to synthetic voices and natural sounds, 39 patients (Hect-2026-voice-10.1016/j.cub.2026.07.063)",
+  "description": "A derivative intracranial EEG dataset of repeat-averaged local field potentials recorded from epilepsy patients during presentation of synthetic voices and natural sounds. Responses are baseline z-scored (-500 to 0 ms), sampled at 200 Hz, and ordered by ascending voice-likeness rating. Values are unitless z-scores, not voltages, and the files should not be counted as recording hours. The data are split per patient from the source Zenodo release (channels were pooled across patients in the source) to support analysis of how acoustic regularities shape perceptual and cortical representations of voice-likeness.",
+  "methods_description": "Source LFP matrices (timepoints x channels x stimuli) were baseline-normalized (z-score, -500 to 0 ms), averaged across repeats, and sorted by voice-likeness rating for two tasks (synthetic voices and natural sounds). The matrices were split per patient and converted to BrainVision float32 epochs with values unchanged.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -14,19 +14,36 @@
       "term": "intracranial EEG"
     },
     {
-      "term": "voice-likeness"
-    },
-    {
-      "term": "auditory cortex"
-    },
-    {
       "term": "local field potentials"
     },
     {
       "term": "voice perception"
     },
     {
-      "term": "acoustic regularities"
+      "term": "voice-likeness"
+    },
+    {
+      "term": "Auditory Cortex",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D001303"
+    },
+    {
+      "term": "natural sounds"
+    },
+    {
+      "term": "epilepsy"
+    },
+    {
+      "term": "electrocorticography"
+    },
+    {
+      "term": "synthetic voices"
+    },
+    {
+      "term": "acoustic cues"
+    },
+    {
+      "term": "auditory hierarchy"
     }
   ],
   "related_identifiers": [
@@ -69,5 +86,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "c524fccca505e897b9f1f0d860dbad1668b4d79f421bc3bead1c859ffded6467"
+  "source_hash": "4547cf1b15541a0c6196b379403ce3a8dcbb501685906f1c8cb31cc679fd073d"
 }
