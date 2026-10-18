@@ -9,5 +9,5 @@
   "RecordingDuration": 951.25,
   "SEEGChannelCount": 87,
   "ECOGChannelCount": 0,
-  "Notes": "DERIVATIVE, not raw data: Preprocessed iEEG LFP data. data_matrix: [nTimepoints x nChannels x nStimuli] at 200 Hz. Baseline normalized (z-score, -500 to 0 ms), repeat-averaged, and sorted by ascending voice-likeness rating. Each epoch = one stimulus's repeat-average (761 samples, -0.9..2.9 s rel. stimulus per the source 't' vector), stimuli in the authors' rating-sorted order. Values are unitless z-scores (n/a units in channels.tsv)."
+  "Notes": "DERIVATIVE, not raw data: Preprocessed iEEG LFP data. data_matrix: [nTimepoints x nChannels x nStimuli] at 200 Hz. Baseline normalized (z-score, -500 to 0 ms), repeat-averaged, and sorted by ascending voice-likeness rating. Each epoch = one stimulus's repeat-average (761 samples, -0.9..2.9 s rel. stimulus per the source 't' vector), stimuli in the authors' rating-sorted order. The source calls the values z-scores, but their baseline SD is about 30 (not 1) and baseline means about ±25, so their unit is unresolved (n/a in channels.tsv; see README)."
 }

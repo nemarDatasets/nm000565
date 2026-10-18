@@ -1,5 +1,17 @@
 # Hect et al. 2026 voice-likeness iEEG (derivative)
 
-This is a DERIVATIVE dataset. The source release contains no raw or per-trial recordings: only baseline-normalised (z-score, -500 to 0 ms), repeat-averaged LFP at 200 Hz, sorted by ascending voice-likeness rating, for two tasks (synthvoice = synthetic voices 'gsp', naturalsound = natural sounds 'vl'), channels pooled across patients. Here the matrices are split per patient (42 patients, relabelled sub-01..; source codes not kept). Each epoch in a run is one stimulus's average; events.tsv gives its onset, rank and the voice-likeness rating. Values are unitless z-scores and are NOT voltages; do not count these files as recording hours. Channel ROI labels and hemisphere flags come from the source file. Original MAT files are in sourcedata/.
+This is a DERIVATIVE dataset. The source release contains no raw or per-trial recordings: only baseline-normalised (z-score, -500 to 0 ms), repeat-averaged LFP at 200 Hz, sorted by ascending voice-likeness rating, for two tasks (synthvoice = synthetic voices 'gsp', naturalsound = natural sounds 'vl'), channels pooled across patients. Here the matrices are split per patient (42 patients, relabelled sub-01..; source codes not kept). Each epoch in a run is one stimulus's average; events.tsv gives its onset, rank and the voice-likeness rating. The source describes the values as baseline z-scores, but they do not behave like z-scores (see 'Units' below): their unit is unresolved and they are NOT stated voltages; do not count these files as recording hours. Channel ROI labels and hemisphere flags come from the source file. Original MAT files are in sourcedata/.
 
 Source: https://doi.org/10.5281/zenodo.20599001 (CC-BY-4.0).
+
+## Units (updated 19 Oct 2026)
+
+Units stay `n/a`. The source (`hect2026_neural_lfp.mat` description, Zenodo record) calls the values "Baseline normalized
+(z-score, -500 to 0 ms), repeat-averaged" LFP. The numbers contradict this: read straight from the source matrix, the
+within-stimulus SD over -500..0 ms has median 27-30 (p10-p90 11-62), the per-stimulus baseline means spread about ±25, and
+post-stimulus peaks reach about 85-150. Per-trial baseline z-scores averaged over repeats (as in the authors' public code,
+`hect2026_shareable.m`) would have a baseline SD of at most 1 and a baseline mean near 0. The release time axis (-900 ms on) also
+differs from the public script (-500 ms on), so the export script and its normalisation are unknown. The magnitudes look like
+repeat-averaged, common-average-referenced LFP in µV, but **no source states µV; this is an inference** and the unit is left
+unresolved. The converter copied the values unchanged (not a conversion error). Do not treat the values as z-scores (a value of
+3 is not 3 SD) and do not treat them as volts. MNE (`mne_bids.read_raw_bids`, `mne.io.read_raw_brainvision`) reads channels whose unit is `n/a` with scale 1 and labels them volts: `raw.get_data()` returns the stored numbers unchanged, but plots, scalings and any µV conversion treat them as volts (a stored 20 is shown as 20 V = 2e7 µV). Factor: stored number = MNE value x 1 (not x 1e6).

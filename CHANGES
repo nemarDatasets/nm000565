@@ -1,0 +1,2 @@
+Unreleased 2026-10-19
+  - Documentation: the values described by the source as baseline z-scores are not z-scores (baseline SD about 30, means about ±25); unit unresolved; README, channels.tsv descriptions and ieeg.json Notes corrected; units stay n/a, data unchanged (fix-20261019).
