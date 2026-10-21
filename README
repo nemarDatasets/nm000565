@@ -15,3 +15,22 @@ differs from the public script (-500 ms on), so the export script and its normal
 repeat-averaged, common-average-referenced LFP in µV, but **no source states µV; this is an inference** and the unit is left
 unresolved. The converter copied the values unchanged (not a conversion error). Do not treat the values as z-scores (a value of
 3 is not 3 SD) and do not treat them as volts. MNE (`mne_bids.read_raw_bids`, `mne.io.read_raw_brainvision`) reads channels whose unit is `n/a` with scale 1 and labels them volts: `raw.get_data()` returns the stored numbers unchanged, but plots, scalings and any µV conversion treat them as volts (a stored 20 is shown as 20 V = 2e7 µV). Factor: stored number = MNE value x 1 (not x 1e6).
+
+## Participants: 42 patient codes vs 39 participants (21 Oct 2026)
+
+The paper and the Zenodo description report 39 participants. The released matrix file
+`hect2026_neural_lfp.mat` (Zenodo 20599001, version 1.1, the only source of every record here) labels its channels with
+42 distinct patient codes: 17 in the synthetic-voice task (`lfp_gsp/pt_matrix`) and 36 in the natural-sound task
+(`lfp_vl/pt_matrix`), 11 of them in both. No two codes are spelling variants of each other. The release does not say
+which codes belong to the same person, so this dataset keeps all 42 codes as released (sub-01 to sub-42, source codes not
+included). The most likely explanation is that three participants were implanted more than once and received a new code
+each time, but nothing in the release confirms this; only the authors (lead contact listed in the release) can map the
+codes to the 39 participants. No record comes from outside the cited Zenodo version (audit Job
+ieeg-b3ep-go14audb-1021123512).
+
+## Licence evidence (21 Oct 2026)
+
+The Zenodo record 20599001 (version 1.1) declares its licence in the record's licence field: the Zenodo API
+(https://zenodo.org/api/records/20599001) returns `"license": {"id": "cc-by-4.0"}` (checked 21 Oct 2026); the record
+page shows "Creative Commons Attribution 4.0 International". Zenodo keeps no separate "Rights" field for this record;
+the licence field is where it states its terms. This dataset therefore keeps `License: CC-BY-4.0`.
