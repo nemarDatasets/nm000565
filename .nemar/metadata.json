@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "enriched",
-  "title": "Voice-likeness: repeat-averaged intracranial LFP to synthetic voices and natural sounds, 39 patients (Hect-2026-voice-10.1016/j.cub.2026.07.063)",
-  "description": "A derivative intracranial EEG dataset of repeat-averaged local field potentials recorded from epilepsy patients during presentation of synthetic voices and natural sounds. Responses are baseline z-scored (-500 to 0 ms), sampled at 200 Hz, and ordered by ascending voice-likeness rating. Values are unitless z-scores, not voltages, and the files should not be counted as recording hours. The data are split per patient from the source Zenodo release (channels were pooled across patients in the source) to support analysis of how acoustic regularities shape perceptual and cortical representations of voice-likeness.",
-  "methods_description": "Source LFP matrices (timepoints x channels x stimuli) were baseline-normalized (z-score, -500 to 0 ms), averaged across repeats, and sorted by voice-likeness rating for two tasks (synthetic voices and natural sounds). The matrices were split per patient and converted to BrainVision float32 epochs with values unchanged.",
+  "title": "Voice-likeness in the human auditory ventral stream: repeat-averaged intracranial LFP to synthetic voices and natural sounds, 42 patient codes from 39 participants (Hect-2026-voice-10.1016/j.cub.2026.07.063)",
+  "description": "Derivative intracranial EEG (iEEG) dataset of repeat-averaged local field potentials recorded from human auditory cortex in response to synthetic voices and natural sounds, sorted by ascending voice-likeness rating. The source matrices are split per patient into 42 patient codes (reported as 39 participants) at 200 Hz. The data support analysis of how acoustic regularities shape voice-likeness representations along the auditory ventral stream. The unit of the stored values is unresolved; they should not be treated as volts or z-scores (see README).",
+  "methods_description": "Source LFP was baseline-normalised (reported as z-score, -500 to 0 ms), repeat-averaged and sorted by voice-likeness rating, at 200 Hz, for two tasks (synthetic voices and natural sounds). The released channel-pooled matrices were split per patient and converted to BrainVision float32 epochs with values unchanged.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -11,10 +11,10 @@
   },
   "keywords": [
     {
-      "term": "intracranial EEG"
+      "term": "iEEG"
     },
     {
-      "term": "local field potentials"
+      "term": "local field potential"
     },
     {
       "term": "voice perception"
@@ -24,26 +24,19 @@
     },
     {
       "term": "Auditory Cortex",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D001303"
+      "subject_scheme": "MeSH"
     },
     {
       "term": "natural sounds"
     },
     {
-      "term": "epilepsy"
-    },
-    {
-      "term": "electrocorticography"
-    },
-    {
       "term": "synthetic voices"
     },
     {
-      "term": "acoustic cues"
+      "term": "auditory ventral stream"
     },
     {
-      "term": "auditory hierarchy"
+      "term": "acoustic cues"
     }
   ],
   "related_identifiers": [
@@ -86,5 +79,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "4547cf1b15541a0c6196b379403ce3a8dcbb501685906f1c8cb31cc679fd073d"
+  "source_hash": "52985ba57773e1a0e6e77a994428a912df63ec2c06332e8ff353d279faebad09"
 }
