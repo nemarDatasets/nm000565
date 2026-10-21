@@ -34,3 +34,12 @@ The Zenodo record 20599001 (version 1.1) declares its licence in the record's li
 (https://zenodo.org/api/records/20599001) returns `"license": {"id": "cc-by-4.0"}` (checked 21 Oct 2026); the record
 page shows "Creative Commons Attribution 4.0 International". Zenodo keeps no separate "Rights" field for this record;
 the licence field is where it states its terms. This dataset therefore keeps `License: CC-BY-4.0`.
+
+## Dataset name
+
+The name has two parts: a long descriptive title, and at the end, in brackets, a citation tag
+`FirstAuthorSurname-year-keyword-DOI`. The title tells a reader what the data are. The tag is the stable key that links
+this dataset to its source paper and to the same dataset in the NEMAR iEEG atlas and in EEGDash, across mirrors and
+versions; without it the dataset name cannot be linked to the paper or matched to its other copies. The tag is
+therefore kept on purpose, together with the descriptive title. Full citation details are in ReferencesAndLinks and
+HowToAcknowledge.

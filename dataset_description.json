@@ -1,5 +1,5 @@
 {
-  "Name": "Voice-likeness: repeat-averaged intracranial LFP to synthetic voices and natural sounds, 39 patients (Hect-2026-voice-10.1016/j.cub.2026.07.063)",
+  "Name": "Voice-likeness in the human auditory ventral stream: repeat-averaged intracranial LFP to synthetic voices and natural sounds, 42 patient codes from 39 participants (Hect-2026-voice-10.1016/j.cub.2026.07.063)",
   "BIDSVersion": "1.10.0",
   "DatasetType": "derivative",
   "License": "CC-BY-4.0",
