@@ -43,3 +43,16 @@ this dataset to its source paper and to the same dataset in the NEMAR iEEG atlas
 versions; without it the dataset name cannot be linked to the paper or matched to its other copies. The tag is
 therefore kept on purpose, together with the descriptive title. Full citation details are in ReferencesAndLinks and
 HowToAcknowledge.
+
+## Scope of the shared files (22 Oct 2026)
+
+This dataset contains no raw iEEG. The Zenodo record 10.5281/zenodo.20599001 (version 1.1) withholds the raw recordings under IRB restrictions and releases only preprocessed data; this dataset contains only files from that public release and files derived from them:
+
+- `sourcedata/zenodo-20599001/`: the 9 MAT files of the release, byte-identical (MD5 of all 9 equals the checksums published by Zenodo).
+- the 53 BrainVision runs (`sub-*/ieeg/*_ieeg.eeg`): each is a per-patient-code slice of the released preprocessed matrices `lfp_gsp/data_matrix` (synthetic voices) and `lfp_vl/data_matrix` (natural sounds) in `hect2026_neural_lfp.mat`, i.e. baseline-normalised, repeat-averaged responses at 200 Hz, one epoch per stimulus. All 53 runs were checked value by value against the released matrix (stored float64 values cast to float32): 53 of 53 equal. BrainVision is only the container; these are not continuous or raw recordings.
+
+The authorisation for sharing is the authors' public release of these exact preprocessed files on Zenodo under CC-BY-4.0 (see Licence evidence); consent and IRB terms are those stated by the authors in the record and the article. Evidence: `code/privacy_screen/scope_check.json`.
+
+## Privacy screen (22 Oct 2026)
+
+Every file of the current version and every object in the repository history was screened; the per-file, value-free report is `code/privacy_screen/privacy_screen_20261022.tsv` with its summary `privacy_screen_20261022.summary.json`. The only non-numeric personal datum in the release is the authors' published lead-contact e-mail address and a file-save date in `hect2026_metadata.mat` (variables `lead_contact`, `save_date`); neither refers to a participant. Patient codes are not included (participants are relabelled sub-01..sub-42).
