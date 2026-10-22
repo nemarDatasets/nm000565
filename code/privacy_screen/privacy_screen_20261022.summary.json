@@ -1,0 +1,39 @@
+{
+ "objects": 736,
+ "in_head": 439,
+ "history_only": 297,
+ "unread": 0,
+ "verdicts": {
+  "PASS": 430,
+  "REVIEW": 9,
+  "BOOKKEEPING": 297
+ },
+ "formats": {
+  "text": 271,
+  "MAT": 9,
+  "BrainVision .eeg": 53,
+  "BrainVision .vhdr": 53,
+  "BrainVision .vmrk": 53,
+  "annex bookkeeping log": 297
+ },
+ "category_totals": {
+  "curation_date_2026": 3,
+  "long_digit_run": 9,
+  "number_in_storage_key_or_record_id": 18,
+  "software_save_timestamp": 9,
+  "email": 1,
+  "full_date": 1,
+  "clock_time": 1
+ },
+ "review_rows": [
+  "CHANGES [d1de40498e26] curation_date_2026=1;long_digit_run=1",
+  "README [850f113f5313] long_digit_run=1;number_in_storage_key_or_record_id=3",
+  "code/go14_g11_convert.py [721cc4fb03f5] long_digit_run=1;number_in_storage_key_or_record_id=4",
+  "sourcedata/zenodo-20599001/hect2026_metadata.mat [e8cc5a729dcd] clock_time=1;email=1;full_date=1;software_save_timestamp=1",
+  "CHANGES [e8f0353307f7] curation_date_2026=2;long_digit_run=1",
+  "README [7e7c40cf85c0] long_digit_run=1;number_in_storage_key_or_record_id=4",
+  ".nemar/metadata.json [12aaacdf3490] long_digit_run=1",
+  "README [3957fcc83eeb] long_digit_run=1;number_in_storage_key_or_record_id=3",
+  ".nemar/metadata.json [39b2f9dcda79] long_digit_run=2"
+ ]
+}
