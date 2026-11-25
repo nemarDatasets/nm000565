@@ -1,3 +1,8 @@
+1.0.1 2026-11-25
+  - Removed trailing citation slug from dataset_description.json Name (now 'Voice-likeness in the human auditory ventral stream: repeat-averaged intracranial LFP to synthetic voices and natural sounds, 42 patient codes from 39 participants') and synchronized .nemar/metadata.json title.
+  - Updated EthicsApprovals and README with verbatim University of Pittsburgh / UPMC IRB protocol STUDY20030060 and consent/public-release scope from Hect et al. (2026), Current Biology (doi:10.1016/j.cub.2026.07.063).
+  - Added value-free explanation in README for the json-identifier-key scanner finding (category count key in code/privacy_screen/privacy_screen_20261022.summary.json; no participant identifier present).
+
 1.0.x 2026-10-22
   - scope check (sourcedata = Zenodo v1.1 by MD5; 53/53 BrainVision runs value-equal to the released matrices) and privacy screen
 Unreleased 2026-10-19

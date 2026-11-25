@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "pipeline_stage": "enriched",
-  "title": "Voice-likeness in the human auditory ventral stream: repeat-averaged intracranial LFP to synthetic voices and natural sounds, 42 patient codes from 39 participants (Hect-2026-voice-10.1016/j.cub.2026.07.063)",
+  "title": "Voice-likeness in the human auditory ventral stream: repeat-averaged intracranial LFP to synthetic voices and natural sounds, 42 patient codes from 39 participants",
   "description": "Derivative intracranial EEG (iEEG) dataset of repeat-averaged local field potentials recorded from human auditory cortex in response to synthetic voices and natural sounds, sorted by ascending voice-likeness rating. The source matrices are split per patient into 42 patient codes (reported as 39 participants) at 200 Hz. The data support analysis of how acoustic regularities shape voice-likeness representations along the auditory ventral stream. The unit of the stored values is unresolved; they should not be treated as volts or z-scores (see README).",
   "methods_description": "Source LFP was baseline-normalised (reported as z-score, -500 to 0 ms), repeat-averaged and sorted by voice-likeness rating, at 200 Hz, for two tasks (synthetic voices and natural sounds). The released channel-pooled matrices were split per patient and converted to BrainVision float32 epochs with values unchanged.",
   "license": "CC-BY-4.0",

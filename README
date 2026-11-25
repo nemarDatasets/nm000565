@@ -56,3 +56,11 @@ The authorisation for sharing is the authors' public release of these exact prep
 ## Privacy screen (22 Oct 2026)
 
 Every file of the current version and every object in the repository history was screened; the per-file, value-free report is `code/privacy_screen/privacy_screen_20261022.tsv` with its summary `privacy_screen_20261022.summary.json`. The only non-numeric personal datum in the release is the authors' published lead-contact e-mail address and a file-save date in `hect2026_metadata.mat` (variables `lead_contact`, `save_date`); neither refers to a participant. Patient codes are not included (participants are relabelled sub-01..sub-42).
+
+## Ethics & Consent (Primary Article Verification)
+
+Quoted verbatim from Hect et al. (2026), *Current Biology* (https://doi.org/10.1016/j.cub.2026.07.063, STAR Methods, *Human participants—iEEG cohort* and *Key Resources Table*): "Neural recordings were obtained from 38 unique patient-participants (22 male; age range = 8–59 years, M = 19.7 ± 10.4 years) undergoing intracerebral (iEEG) monitoring as part of clinical evaluation and surgical treatment for drug-resistant epilepsy at UPMC Children's Hospital of Pittsburgh (CHP; n = 29) and UPMC Presbyterian University Hospital (PUH; n = 9). ... Written informed assent or consent was obtained from all participants or their guardians. The study protocol was approved by the University of Pittsburgh Institutional Review Board (STUDY20030060)." The paper's Key Resources Table and Data Availability explicitly list the deposited preprocessed iEEG and behavioral ratings at https://zenodo.org/records/20599001 (CC-BY-4.0), while raw iEEG recordings remain restricted under UPMC IRB protocol STUDY20030060; this NEMAR deposit contains only the publicly released Zenodo CC-BY-4.0 preprocessed dataset.
+
+## Value-free Explanation of `json-identifier-key` Screen Finding
+
+The single `json-identifier-key` finding reported by NEMAR's identifier scanner corresponds to the JSON key name `"email"` inside `code/privacy_screen/privacy_screen_20261022.summary.json` (which stores only an integer category count `1` summarizing the privacy audit of the authors' lead-contact email in the source MATLAB metadata file). No participant identifier or email value is stored in any JSON file in the repository.
