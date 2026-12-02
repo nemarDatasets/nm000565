@@ -1,5 +1,5 @@
 {
-  "Name": "Voice-likeness in the human auditory ventral stream: repeat-averaged intracranial LFP to synthetic voices and natural sounds, 42 patient codes from 39 participants",
+  "Name": "Hect et al. 2026 voice-likeness iEEG (derivative)",
   "BIDSVersion": "1.10.0",
   "DatasetType": "derivative",
   "License": "CC-BY-4.0",
@@ -25,9 +25,9 @@
   ],
   "SourceDatasets": [
     {
-      "DOI": "doi:10.5281/zenodo.20599001",
+      "DOI": "10.5281/zenodo.20599001",
       "URL": "https://zenodo.org/records/20599001"
     }
   ],
-  "Version": "1.0.1"
+  "Version": "1.0.2"
 }

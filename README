@@ -64,3 +64,16 @@ Quoted verbatim from Hect et al. (2026), *Current Biology* (https://doi.org/10.1
 ## Value-free Explanation of `json-identifier-key` Screen Finding
 
 The single `json-identifier-key` finding reported by NEMAR's identifier scanner corresponds to the JSON key name `"email"` inside `code/privacy_screen/privacy_screen_20261022.summary.json` (which stores only an integer category count `1` summarizing the privacy audit of the authors' lead-contact email in the source MATLAB metadata file). No participant identifier or email value is stored in any JSON file in the repository.
+
+## Citation and contact
+
+Hect et al. (2026); see the Zenodo record. "Hect et al. 2026 voice-likeness iEEG (derivative)". https://zenodo.org/records/20599001. This deposit is a signal-identical BIDS conversion of that release.
+
+## Licence and ethics status (2026-12-02)
+
+- Licence recorded for this deposit: CC-BY-4.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).
+- Ethics approvals recorded in dataset_description.json: University of Pittsburgh Institutional Review Board (UPMC IRB protocol STUDY20030060; UPMC Children's Hospital of Pittsburgh and UPMC Presbyterian University Hospital); written informed assent or consent from all participants or their guardians. Quoted from Hect et al. (2026), Current Biology, doi:10.1016/j.cub.2026.07.063, STAR Methods (Human participants—iEEG cohort): "Neural recordings were obtained from 38 unique patient-participants ... at UPMC Children's Hospital of Pittsburgh (CHP; n = 29) and UPMC Presbyterian University Hospital (PUH; n = 9). ... Written informed assent or consent was obtained from all participants or their guardians. The study protocol was approved by the University of Pittsburgh Institutional Review Board (STUDY20030060).".
+
+## At a glance
+
+- 42 participant(s); task(s): naturalsound, synthvoice (conversion is signal-identical; details in Conversion below).
