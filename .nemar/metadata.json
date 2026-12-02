@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "enriched",
-  "title": "Voice-likeness in the human auditory ventral stream: repeat-averaged intracranial LFP to synthetic voices and natural sounds, 42 patient codes from 39 participants",
-  "description": "A derivative intracranial EEG dataset of repeat-averaged local field potentials recorded from epilepsy patients listening to synthetic voices and natural sounds. Responses are sorted by ascending voice-likeness rating and split per patient code (42 codes from 39 participants) from the authors' pooled matrices. The source reports 39 participants but labels channels with 42 distinct patient codes; the release does not map codes to people, so all 42 codes are kept as released. The source describes the values as baseline z-scores, but their magnitudes contradict this, so the unit is unresolved (stored as n/a) and the values should not be treated as z-scores or as stated voltages. The data support study of how acoustic regularities relate to perceptual and cortical representations of voice-likeness along the human auditory ventral stream.",
-  "methods_description": "Intracerebral recordings were obtained from patients undergoing clinical monitoring for drug-resistant epilepsy. LFP responses were baseline-normalised (-500 to 0 ms), averaged over repeats, and sampled at 200 Hz, with one epoch per stimulus. The released matrices were split per patient and converted to BrainVision float32 files with values unchanged.",
+  "title": "Hect et al. 2026 voice-likeness iEEG (derivative)",
+  "description": "A derivative intracranial EEG (iEEG) dataset of preprocessed, baseline-normalised, repeat-averaged local field potential responses at 200 Hz to synthetic voices and natural sounds, sorted by perceptual voice-likeness rating. Data from patients undergoing clinical iEEG monitoring for drug-resistant epilepsy were split per patient code (42 codes) from the authors' public Zenodo release and stored in BrainVision format. The paper reports 38 participants and the Zenodo record 39, while the released matrices carry 42 patient codes; all 42 codes are kept as released (likely repeat implantations, unconfirmed). Raw recordings are not included, and the unit of the values is unresolved.",
+  "methods_description": "Source matrices of LFP at 200 Hz, baseline-normalised (-500 to 0 ms) and averaged over repeats, were split per patient code into BrainVision float32 epoch files, one epoch per stimulus, with events giving rank and voice-likeness rating. Values were copied unchanged and checked against the released matrices.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -14,29 +14,34 @@
       "term": "intracranial EEG"
     },
     {
-      "term": "local field potentials"
-    },
-    {
       "term": "voice perception"
     },
     {
       "term": "voice-likeness"
     },
     {
-      "term": "auditory ventral stream"
+      "term": "local field potentials"
     },
     {
-      "term": "synthetic voices"
+      "term": "auditory cortex"
     },
     {
-      "term": "Auditory Cortex",
+      "term": "Drug Resistant Epilepsy",
       "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D001303"
+      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D000069279"
     },
     {
-      "term": "Epilepsy",
+      "term": "Auditory Perception",
       "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
+      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D001307"
+    },
+    {
+      "term": "Electrocorticography",
+      "subject_scheme": "MeSH",
+      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004559"
     }
   ],
   "related_identifiers": [
@@ -58,7 +63,7 @@
     {
       "identifier": "10.1016/j.cub.2026.07.063",
       "identifier_type": "DOI",
-      "relation_type": "IsDescribedBy"
+      "relation_type": "References"
     }
   ],
   "resource_type_general": "Dataset",
@@ -79,5 +84,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "fdae8d61c6b7512ac2feb32d9ec4f9476e33cff6117df0f6e565ac7455ddff70"
+  "source_hash": "7401abdfffe15e1d7b77ca4fb534601583d76de26ca1889480fb5f683bd8abb5"
 }
