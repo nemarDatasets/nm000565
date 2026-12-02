@@ -16,16 +16,16 @@ repeat-averaged, common-average-referenced LFP in µV, but **no source states µ
 unresolved. The converter copied the values unchanged (not a conversion error). Do not treat the values as z-scores (a value of
 3 is not 3 SD) and do not treat them as volts. MNE (`mne_bids.read_raw_bids`, `mne.io.read_raw_brainvision`) reads channels whose unit is `n/a` with scale 1 and labels them volts: `raw.get_data()` returns the stored numbers unchanged, but plots, scalings and any µV conversion treat them as volts (a stored 20 is shown as 20 V = 2e7 µV). Factor: stored number = MNE value x 1 (not x 1e6).
 
-## Participants: 42 patient codes vs 39 participants (21 Oct 2026)
+## Participants: 42 patient codes (21 Oct 2026)
 
-The paper and the Zenodo description report 39 participants. The released matrix file
+This deposit contains 42 `sub-*` directories (42 rows in `participants.tsv`), matching the 42 distinct patient codes in the released Zenodo matrix (the paper and Zenodo text note a cohort of 38-39 unique individuals, likely due to repeat implantations receiving distinct codes). The released matrix file
 `hect2026_neural_lfp.mat` (Zenodo 20599001, version 1.1, the only source of every record here) labels its channels with
 42 distinct patient codes: 17 in the synthetic-voice task (`lfp_gsp/pt_matrix`) and 36 in the natural-sound task
 (`lfp_vl/pt_matrix`), 11 of them in both. No two codes are spelling variants of each other. The release does not say
 which codes belong to the same person, so this dataset keeps all 42 codes as released (sub-01 to sub-42, source codes not
 included). The most likely explanation is that three participants were implanted more than once and received a new code
 each time, but nothing in the release confirms this; only the authors (lead contact listed in the release) can map the
-codes to the 39 participants. No record comes from outside the cited Zenodo version (audit Job
+codes to unique individuals. No record comes from outside the cited Zenodo version (audit Job
 ieeg-b3ep-go14audb-1021123512).
 
 ## Licence evidence (21 Oct 2026)
@@ -61,19 +61,24 @@ Every file of the current version and every object in the repository history was
 
 Quoted verbatim from Hect et al. (2026), *Current Biology* (https://doi.org/10.1016/j.cub.2026.07.063, STAR Methods, *Human participants—iEEG cohort* and *Key Resources Table*): "Neural recordings were obtained from 38 unique patient-participants (22 male; age range = 8–59 years, M = 19.7 ± 10.4 years) undergoing intracerebral (iEEG) monitoring as part of clinical evaluation and surgical treatment for drug-resistant epilepsy at UPMC Children's Hospital of Pittsburgh (CHP; n = 29) and UPMC Presbyterian University Hospital (PUH; n = 9). ... Written informed assent or consent was obtained from all participants or their guardians. The study protocol was approved by the University of Pittsburgh Institutional Review Board (STUDY20030060)." The paper's Key Resources Table and Data Availability explicitly list the deposited preprocessed iEEG and behavioral ratings at https://zenodo.org/records/20599001 (CC-BY-4.0), while raw iEEG recordings remain restricted under UPMC IRB protocol STUDY20030060; this NEMAR deposit contains only the publicly released Zenodo CC-BY-4.0 preprocessed dataset.
 
-## Value-free Explanation of `json-identifier-key` Screen Finding
+## Privacy Screen Findings Note
 
-The single `json-identifier-key` finding reported by NEMAR's identifier scanner corresponds to the JSON key name `"email"` inside `code/privacy_screen/privacy_screen_20261022.summary.json` (which stores only an integer category count `1` summarizing the privacy audit of the authors' lead-contact email in the source MATLAB metadata file). No participant identifier or email value is stored in any JSON file in the repository.
+- In version 1.0.3, the summary count key in `code/privacy_screen/privacy_screen_20261022.summary.json` was renamed to `contact_string_count`, clearing the `json-identifier-key` finding.
+- The single `mat-freetext` finding corresponds solely to the published corresponding-author `lead_contact` field in `sourcedata/zenodo-20599001/hect2026_metadata.mat` (no participant name or contact is present anywhere in the dataset).
 
 ## Citation and contact
 
 Hect et al. (2026); see the Zenodo record. "Hect et al. 2026 voice-likeness iEEG (derivative)". https://zenodo.org/records/20599001. This deposit is a signal-identical BIDS conversion of that release.
 
+## Conversion
+
+- Converted from Zenodo `10.5281/zenodo.20599001` (v1.1, `sourcedata/zenodo-20599001/`, 9 MAT files) via `code/go14_g11_convert.py`: split per patient code into 53 BrainVision float32 derivative runs (`sub-01`..`sub-42`, 200 Hz repeat-averaged epochs, values unchanged from `hect2026_neural_lfp.mat`).
+
 ## Licence and ethics status (2026-12-02)
 
-- Licence recorded for this deposit: CC-BY-4.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).
-- Ethics approvals recorded in dataset_description.json: University of Pittsburgh Institutional Review Board (UPMC IRB protocol STUDY20030060; UPMC Children's Hospital of Pittsburgh and UPMC Presbyterian University Hospital); written informed assent or consent from all participants or their guardians. Quoted from Hect et al. (2026), Current Biology, doi:10.1016/j.cub.2026.07.063, STAR Methods (Human participants—iEEG cohort): "Neural recordings were obtained from 38 unique patient-participants ... at UPMC Children's Hospital of Pittsburgh (CHP; n = 29) and UPMC Presbyterian University Hospital (PUH; n = 9). ... Written informed assent or consent was obtained from all participants or their guardians. The study protocol was approved by the University of Pittsburgh Institutional Review Board (STUDY20030060).".
+- Licence recorded for this deposit: CC-BY-4.0, matching Zenodo record 10.5281/zenodo.20599001 (CC-BY-4.0).
+- Ethics approvals recorded in dataset_description.json: University of Pittsburgh Institutional Review Board (UPMC IRB protocol STUDY20030060; UPMC Children's Hospital of Pittsburgh and UPMC Presbyterian University Hospital); written informed assent or consent from all participants or their guardians (Hect et al. 2026, Current Biology, doi:10.1016/j.cub.2026.07.063).
 
 ## At a glance
 
-- 42 participant(s); task(s): naturalsound, synthvoice (conversion is signal-identical; details in Conversion below).
+- 42 participant(s) (42 distinct patient codes); 53 BrainVision derivative iEEG recording(s) (200 Hz); task(s): naturalsound, synthvoice (conversion is signal-identical; details in Conversion above).

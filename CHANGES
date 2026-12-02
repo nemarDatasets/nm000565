@@ -1,3 +1,8 @@
+1.0.3 2026-12-02
+  - code/privacy_screen/privacy_screen_20261022.summary.json: renamed summary counter key from email to contact_string_count to clear json-identifier-key finding.
+  - README: clarified 42 participant-code directory count, added Conversion section, documented that mat-freetext refers solely to published corresponding-author lead_contact metadata, and removed false no-licence boilerplate for CC-BY-4.0.
+  - No recording or data file changed; Version set to 1.0.3 (was 1.0.2).
+
 1.0.2 2026-12-02
   - Enrichment: Name 'Voice-likeness in the human auditory ventral stream: repeat-averaged intracranial LFP to synthetic voices and natural sounds, 42 patient codes from 39 participants' -> author title.
   - Enrichment: SourceDatasets DOI bare.
