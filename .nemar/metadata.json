@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "enriched",
   "title": "Hect et al. 2026 voice-likeness iEEG (derivative)",
-  "description": "A derivative intracranial EEG (iEEG) dataset of preprocessed, baseline-normalised, repeat-averaged local field potential responses at 200 Hz to synthetic voices and natural sounds, sorted by perceptual voice-likeness rating. Data from patients undergoing clinical iEEG monitoring for drug-resistant epilepsy were split per patient code (42 codes) from the authors' public Zenodo release and stored in BrainVision format. The paper reports 38 participants and the Zenodo record 39, while the released matrices carry 42 patient codes; all 42 codes are kept as released (likely repeat implantations, unconfirmed). Raw recordings are not included, and the unit of the values is unresolved.",
-  "methods_description": "Source matrices of LFP at 200 Hz, baseline-normalised (-500 to 0 ms) and averaged over repeats, were split per patient code into BrainVision float32 epoch files, one epoch per stimulus, with events giving rank and voice-likeness rating. Values were copied unchanged and checked against the released matrices.",
+  "description": "A derivative BIDS iEEG dataset built from the public Zenodo release accompanying Hect et al. (2026) on voice-likeness perception. It contains baseline-normalised, repeat-averaged local field potential responses at 200 Hz from epilepsy patients undergoing intracranial monitoring. Responses cover synthetic voices and natural sounds, ordered by perceptual voice-likeness rating. The source matrices are split per patient code (42 codes, relabelled sub-01 to sub-42). The paper reports 38 unique participants, so some codes probably belong to the same person (for example repeat implantations); the release does not confirm this. The files are preprocessed averages, not raw or continuous recordings, and their units are unresolved.",
+  "methods_description": "Source data are preprocessed iEEG LFP from patients undergoing intracerebral monitoring for drug-resistant epilepsy. Responses were baseline-normalised (-500 to 0 ms), averaged over repeats, sorted by ascending voice-likeness rating, and sampled at 200 Hz. Two tasks were used: synthetic voices and natural sounds. The authors' pooled matrices were split per patient code and written as BrainVision float32 epochs with values unchanged, one epoch per stimulus.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -26,22 +26,28 @@
       "term": "auditory cortex"
     },
     {
-      "term": "Drug Resistant Epilepsy",
+      "term": "sound perception"
+    },
+    {
+      "term": "stereo-EEG"
+    },
+    {
+      "term": "Epilepsy",
       "subject_scheme": "MeSH",
-      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D000069279"
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
+    },
+    {
+      "term": "Voice",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D014827"
     },
     {
       "term": "Auditory Perception",
       "subject_scheme": "MeSH",
-      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D001307"
+      "value_uri": "http://id.nlm.nih.gov/mesh/D001299"
     },
     {
-      "term": "Electrocorticography",
-      "subject_scheme": "MeSH",
-      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004559"
+      "term": "derivative dataset"
     }
   ],
   "related_identifiers": [
@@ -84,5 +90,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "7401abdfffe15e1d7b77ca4fb534601583d76de26ca1889480fb5f683bd8abb5"
+  "source_hash": "3fc40ceded645fc4ab5ae3af19bbb0de64ef69f646934ef5bf4e990727e77735"
 }
