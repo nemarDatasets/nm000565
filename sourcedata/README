@@ -1,0 +1,6 @@
+# sourcedata of this NEMAR copy
+
+## zenodo-20599001/: raw MAT files omitted from HEAD in v1.0.4
+
+- Source: Zenodo record `10.5281/zenodo.20599001` (version 1.1, CC-BY-4.0), URL https://zenodo.org/records/20599001.
+- The 9 source `.mat` files (`hect2026_acoustic.mat`, `hect2026_behavioral.mat`, `hect2026_lme.mat`, `hect2026_metadata.mat`, `hect2026_neural_lfp.mat`, `hect2026_results_acneural.mat`, `hect2026_results_roi.mat`, `hect2026_results_singlechan.mat`, `hect2026_results_timedomain.mat`) were checked value-by-value against the 53 BrainVision slices (`code/privacy_screen/scope_check.json`) and removed from HEAD in v1.0.4 so this copy contains no unscreened/partially-read MATLAB archives or `lead_contact` `mat-freetext` metadata. They remain publicly available on Zenodo.

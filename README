@@ -1,6 +1,9 @@
 # Hect et al. 2026 voice-likeness iEEG (derivative)
 
-This is a DERIVATIVE dataset. The source release contains no raw or per-trial recordings: only baseline-normalised (z-score, -500 to 0 ms), repeat-averaged LFP at 200 Hz, sorted by ascending voice-likeness rating, for two tasks (synthvoice = synthetic voices 'gsp', naturalsound = natural sounds 'vl'), channels pooled across patients. Here the matrices are split per patient (42 patients, relabelled sub-01..; source codes not kept). Each epoch in a run is one stimulus's average; events.tsv gives its onset, rank and the voice-likeness rating. The source describes the values as baseline z-scores, but they do not behave like z-scores (see 'Units' below): their unit is unresolved and they are NOT stated voltages; do not count these files as recording hours. Channel ROI labels and hemisphere flags come from the source file. Original MAT files are in sourcedata/.
+## What this dataset is
+
+BIDS (derivative) iEEG dataset: Hect et al. 2026 voice-likeness iEEG (derivative). This deposit contains 42 participant(s); 53 iEEG recording(s); task(s): naturalsound, synthvoice. Source record: https://zenodo.org/records/20599001.
+This is a DERIVATIVE dataset. The source release contains no raw or per-trial recordings: only baseline-normalised (z-score, -500 to 0 ms), repeat-averaged LFP at 200 Hz, sorted by ascending voice-likeness rating, for two tasks (synthvoice = synthetic voices 'gsp', naturalsound = natural sounds 'vl'), channels pooled across patients. Here the matrices are split per patient (42 patients, relabelled sub-01..; source codes not kept). Each epoch in a run is one stimulus's average; events.tsv gives its onset, rank and the voice-likeness rating. The source describes the values as baseline z-scores, but they do not behave like z-scores (see 'Units' below): their unit is unresolved and they are NOT stated voltages; do not count these files as recording hours. Channel ROI labels and hemisphere flags come from the source file. Original MAT files are available at Zenodo (https://doi.org/10.5281/zenodo.20599001) and were removed from HEAD in v1.0.4 so the deposit carries no unscreened MATLAB files or lead_contact string.
 
 Source: https://doi.org/10.5281/zenodo.20599001 (CC-BY-4.0).
 
@@ -14,7 +17,7 @@ post-stimulus peaks reach about 85-150. Per-trial baseline z-scores averaged ove
 differs from the public script (-500 ms on), so the export script and its normalisation are unknown. The magnitudes look like
 repeat-averaged, common-average-referenced LFP in µV, but **no source states µV; this is an inference** and the unit is left
 unresolved. The converter copied the values unchanged (not a conversion error). Do not treat the values as z-scores (a value of
-3 is not 3 SD) and do not treat them as volts. MNE (`mne_bids.read_raw_bids`, `mne.io.read_raw_brainvision`) reads channels whose unit is `n/a` with scale 1 and labels them volts: `raw.get_data()` returns the stored numbers unchanged, but plots, scalings and any µV conversion treat them as volts (a stored 20 is shown as 20 V = 2e7 µV). Factor: stored number = MNE value x 1 (not x 1e6).
+3 is not 3 SD) and do not treat them as volts. MNE (`mne_bids.read_raw_bids`, `mne.io.read_raw_brainvision`) reads channels whose unit is `n/a` with scale 1 and labels them volts: `raw.get_data` returns the stored numbers unchanged, but plots, scalings and any µV conversion treat them as volts (a stored 20 is shown as 20 V = 2e7 µV). Factor: stored number = MNE value x 1 (not x 1e6).
 
 ## Participants: 42 patient codes (21 Oct 2026)
 
@@ -48,7 +51,7 @@ HowToAcknowledge.
 
 This dataset contains no raw iEEG. The Zenodo record 10.5281/zenodo.20599001 (version 1.1) withholds the raw recordings under IRB restrictions and releases only preprocessed data; this dataset contains only files from that public release and files derived from them:
 
-- `sourcedata/zenodo-20599001/`: the 9 MAT files of the release, byte-identical (MD5 of all 9 equals the checksums published by Zenodo).
+- `sourcedata/zenodo-20599001/`: raw MAT files are omitted from HEAD in v1.0.4 (see `sourcedata/README`) and remain openly hosted on Zenodo (`10.5281/zenodo.20599001`, v1.1, CC-BY-4.0).
 - the 53 BrainVision runs (`sub-*/ieeg/*_ieeg.eeg`): each is a per-patient-code slice of the released preprocessed matrices `lfp_gsp/data_matrix` (synthetic voices) and `lfp_vl/data_matrix` (natural sounds) in `hect2026_neural_lfp.mat`, i.e. baseline-normalised, repeat-averaged responses at 200 Hz, one epoch per stimulus. All 53 runs were checked value by value against the released matrix (stored float64 values cast to float32): 53 of 53 equal. BrainVision is only the container; these are not continuous or raw recordings.
 
 The authorisation for sharing is the authors' public release of these exact preprocessed files on Zenodo under CC-BY-4.0 (see Licence evidence); consent and IRB terms are those stated by the authors in the record and the article. Evidence: `code/privacy_screen/scope_check.json`.
@@ -63,8 +66,8 @@ Quoted verbatim from Hect et al. (2026), *Current Biology* (https://doi.org/10.1
 
 ## Privacy Screen Findings Note
 
+- In version 1.0.4, the 9 raw MAT files under `sourcedata/zenodo-20599001/` were removed from HEAD, clearing the `hect2026_metadata.mat` `mat-freetext` (`lead_contact`) finding and unfetched MAT pointers; the 53 BrainVision derivative runs (`sub-01`..`sub-42`) remain intact.
 - In version 1.0.3, the summary count key in `code/privacy_screen/privacy_screen_20261022.summary.json` was renamed to `contact_string_count`, clearing the `json-identifier-key` finding.
-- The single `mat-freetext` finding corresponds solely to the published corresponding-author `lead_contact` field in `sourcedata/zenodo-20599001/hect2026_metadata.mat` (no participant name or contact is present anywhere in the dataset).
 
 ## Citation and contact
 
@@ -72,7 +75,7 @@ Hect et al. (2026); see the Zenodo record. "Hect et al. 2026 voice-likeness iEEG
 
 ## Conversion
 
-- Converted from Zenodo `10.5281/zenodo.20599001` (v1.1, `sourcedata/zenodo-20599001/`, 9 MAT files) via `code/go14_g11_convert.py`: split per patient code into 53 BrainVision float32 derivative runs (`sub-01`..`sub-42`, 200 Hz repeat-averaged epochs, values unchanged from `hect2026_neural_lfp.mat`).
+- Converted from Zenodo `10.5281/zenodo.20599001` (v1.1; 9 MAT files, omitted from HEAD in v1.0.4) via `code/go14_g11_convert.py`: split per patient code into 53 BrainVision float32 derivative runs (`sub-01`..`sub-42`, 200 Hz repeat-averaged epochs, values unchanged from `hect2026_neural_lfp.mat`).
 
 ## Licence and ethics status (2026-12-02)
 
