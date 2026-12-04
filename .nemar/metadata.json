@@ -2,14 +2,17 @@
   "version": "2.0",
   "pipeline_stage": "enriched",
   "title": "Hect et al. 2026 voice-likeness iEEG (derivative)",
-  "description": "A derivative BIDS iEEG dataset built from the public Zenodo release accompanying Hect et al. (2026) on voice-likeness perception. It contains baseline-normalised, repeat-averaged local field potential responses at 200 Hz from epilepsy patients undergoing intracranial monitoring. Responses cover synthetic voices and natural sounds, ordered by perceptual voice-likeness rating. The source matrices are split per patient code (42 codes, relabelled sub-01 to sub-42). The paper reports 38 unique participants, so some codes probably belong to the same person (for example repeat implantations); the release does not confirm this. The files are preprocessed averages, not raw or continuous recordings, and their units are unresolved.",
-  "methods_description": "Source data are preprocessed iEEG LFP from patients undergoing intracerebral monitoring for drug-resistant epilepsy. Responses were baseline-normalised (-500 to 0 ms), averaged over repeats, sorted by ascending voice-likeness rating, and sampled at 200 Hz. Two tasks were used: synthetic voices and natural sounds. The authors' pooled matrices were split per patient code and written as BrainVision float32 epochs with values unchanged, one epoch per stimulus.",
+  "description": "A BIDS derivative intracranial EEG (iEEG) dataset from patients undergoing epilepsy monitoring who listened to synthetic voices and natural sounds rated for voice-likeness. It provides baseline-normalised, repeat-averaged LFP responses at 200 Hz, sorted by ascending voice-likeness rating and split per patient across 42 patient codes. The source paper (Hect et al., Current Biology, 2026; the DOI-resolved title is 'Voice perception reflects graded sensitivity to acoustic cues along the auditory hierarchy', which differs from the title 'Acoustic regularities define perceptual and cortical representations of voice-likeness' cited in the README and Zenodo record) reports 38 unique participants. The 42 released codes likely reflect repeat implantations receiving distinct codes, but the release does not confirm this. Raw recordings are withheld under IRB restrictions, and the amplitude units of the released values are unresolved. Individual author names are not given in the BIDS metadata and should be taken from the Zenodo record and the paper.",
+  "methods_description": "Intracranial recordings were obtained from patients undergoing clinical iEEG monitoring for drug-resistant epilepsy at two Pittsburgh hospitals. LFP responses were baseline-normalised and repeat-averaged at 200 Hz for each stimulus, sorted by voice-likeness rating, and then split per patient and converted to BrainVision float32 epochs with values unchanged.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
     "Hect et al. (2026); see the Zenodo record": {}
   },
   "keywords": [
+    {
+      "term": "iEEG"
+    },
     {
       "term": "intracranial EEG"
     },
@@ -20,34 +23,26 @@
       "term": "voice-likeness"
     },
     {
-      "term": "local field potentials"
-    },
-    {
       "term": "auditory cortex"
     },
     {
-      "term": "sound perception"
+      "term": "local field potential"
     },
     {
-      "term": "stereo-EEG"
+      "term": "Drug Resistant Epilepsy",
+      "subject_scheme": "MeSH"
     },
     {
-      "term": "Epilepsy",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
+      "term": "synthetic voices"
     },
     {
-      "term": "Voice",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D014827"
+      "term": "natural sounds"
     },
     {
-      "term": "Auditory Perception",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D001299"
+      "term": "acoustic cues"
     },
     {
-      "term": "derivative dataset"
+      "term": "epilepsy monitoring"
     }
   ],
   "related_identifiers": [
@@ -69,7 +64,7 @@
     {
       "identifier": "10.1016/j.cub.2026.07.063",
       "identifier_type": "DOI",
-      "relation_type": "References"
+      "relation_type": "IsDescribedBy"
     }
   ],
   "resource_type_general": "Dataset",
@@ -83,12 +78,11 @@
   "formats": [
     ".eeg",
     ".json",
-    ".mat",
     ".py",
     ".tsv",
     ".vhdr",
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "3fc40ceded645fc4ab5ae3af19bbb0de64ef69f646934ef5bf4e990727e77735"
+  "source_hash": "13d8888651ae74bb61c95dd74a449c93aee6349115938e26ae3f9f4b843b97d6"
 }
