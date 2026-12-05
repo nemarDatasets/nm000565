@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Hect et al. 2026 voice-likeness iEEG (derivative)",
-  "description": "A derivative BIDS intracranial EEG (iEEG) dataset of preprocessed, repeat-averaged local field potential responses to synthetic voices and natural sounds, sorted by perceptual voice-likeness rating. Data come from patients undergoing clinical iEEG monitoring for drug-resistant epilepsy. They are split per patient from a public Zenodo release, with 42 patient codes and 53 runs at 200 Hz. The files contain no raw recordings, and the unit of the stored values is unresolved.",
-  "methods_description": "Source LFP responses were baseline-normalised (-500 to 0 ms), averaged over stimulus repeats, sampled at 200 Hz and sorted by ascending voice-likeness rating for two tasks (synthetic voices and natural sounds). Channels were pooled across patients in the source matrices. The matrices were split per patient and stored as BrainVision float32 epochs, one epoch per stimulus, with values unchanged.",
+  "description": "A BIDS derivative iEEG dataset of preprocessed, repeat-averaged local field potential responses to synthetic voices and natural sounds, recorded in patients undergoing intracranial monitoring for drug-resistant epilepsy. Responses are sampled at 200 Hz, with one epoch per stimulus sorted by ascending voice-likeness rating, and are split per patient from the authors' pooled matrices. The data support study of how acoustic regularities shape perceptual and cortical representations of voice-likeness. Raw recordings are withheld under IRB restrictions.",
+  "methods_description": "Intracranial EEG was recorded from epilepsy patients at UPMC Children's Hospital of Pittsburgh and UPMC Presbyterian University Hospital during listening to synthetic voices and natural sounds. The released LFP was baseline-normalised, repeat-averaged, downsampled to 200 Hz and sorted by voice-likeness rating. It was then split per patient and stored as BrainVision epochs with values unchanged.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -77,7 +77,7 @@
       "term": "auditory cortex"
     },
     {
-      "term": "local field potentials"
+      "term": "local field potential"
     },
     {
       "term": "Epilepsy",
@@ -124,5 +124,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "49a0a874964975567e87d4bcf277a79e1f9e5a6b8f327dfb154ebc264c5b6bed"
+  "source_hash": "403f50c3d99ed37cb246339ac3ae3b9d4064198ec41c457f2edc8b3bd2963fb9"
 }
