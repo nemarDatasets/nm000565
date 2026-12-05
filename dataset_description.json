@@ -4,7 +4,11 @@
   "DatasetType": "derivative",
   "License": "CC-BY-4.0",
   "Authors": [
-    "Hect et al. (2026); see the Zenodo record"
+    "Jasmine Hect",
+    "Kyle Rupp",
+    "Avniel Ghuman",
+    "Lori Holt",
+    "Taylor Abel"
   ],
   "HowToAcknowledge": "Cite Hect et al. (2026) Current Biology, 'Acoustic regularities define perceptual and cortical representations of voice-likeness', and Zenodo doi:10.5281/zenodo.20599001.",
   "ReferencesAndLinks": [
@@ -29,5 +33,5 @@
       "URL": "https://zenodo.org/records/20599001"
     }
   ],
-  "Version": "1.0.5"
+  "Version": "1.0.6"
 }

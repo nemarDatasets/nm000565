@@ -85,3 +85,7 @@ Hect et al. (2026); see the Zenodo record. "Hect et al. 2026 voice-likeness iEEG
 ## At a glance
 
 - 42 participant(s) (42 distinct patient codes); 53 BrainVision derivative iEEG recording(s) (200 Hz); task(s): naturalsound, synthvoice (conversion is signal-identical; details in Conversion above).
+
+## Credits
+
+Source creators (from the upstream record 10.5281/zenodo.20599001): Jasmine Hect; Kyle Rupp; Avniel Ghuman; Lori Holt; Taylor Abel. The BIDS conversion was produced by the NEMAR digestion pipeline (see GeneratedBy in dataset_description.json and the code/ folder); no individual conversion contributors are listed.
