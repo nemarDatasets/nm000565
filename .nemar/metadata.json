@@ -1,22 +1,69 @@
 {
   "version": "2.0",
-  "pipeline_stage": "enriched",
+  "pipeline_stage": "validated",
   "title": "Hect et al. 2026 voice-likeness iEEG (derivative)",
-  "description": "A BIDS derivative intracranial EEG (iEEG) dataset from patients undergoing epilepsy monitoring who listened to synthetic voices and natural sounds rated for voice-likeness. It provides baseline-normalised, repeat-averaged LFP responses at 200 Hz, sorted by ascending voice-likeness rating and split per patient across 42 patient codes. The source paper (Hect et al., Current Biology, 2026; the DOI-resolved title is 'Voice perception reflects graded sensitivity to acoustic cues along the auditory hierarchy', which differs from the title 'Acoustic regularities define perceptual and cortical representations of voice-likeness' cited in the README and Zenodo record) reports 38 unique participants. The 42 released codes likely reflect repeat implantations receiving distinct codes, but the release does not confirm this. Raw recordings are withheld under IRB restrictions, and the amplitude units of the released values are unresolved. Individual author names are not given in the BIDS metadata and should be taken from the Zenodo record and the paper.",
-  "methods_description": "Intracranial recordings were obtained from patients undergoing clinical iEEG monitoring for drug-resistant epilepsy at two Pittsburgh hospitals. LFP responses were baseline-normalised and repeat-averaged at 200 Hz for each stimulus, sorted by voice-likeness rating, and then split per patient and converted to BrainVision float32 epochs with values unchanged.",
+  "description": "A derivative BIDS intracranial EEG (iEEG) dataset of preprocessed, repeat-averaged local field potential responses to synthetic voices and natural sounds, sorted by perceptual voice-likeness rating. Data come from patients undergoing clinical iEEG monitoring for drug-resistant epilepsy. They are split per patient from a public Zenodo release, with 42 patient codes and 53 runs at 200 Hz. The files contain no raw recordings, and the unit of the stored values is unresolved.",
+  "methods_description": "Source LFP responses were baseline-normalised (-500 to 0 ms), averaged over stimulus repeats, sampled at 200 Hz and sorted by ascending voice-likeness rating for two tasks (synthetic voices and natural sounds). Channels were pooled across patients in the source matrices. The matrices were split per patient and stored as BrainVision float32 epochs, one epoch per stimulus, with values unchanged.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
-    "Jasmine Hect": {},
-    "Kyle Rupp": {},
-    "Avniel Ghuman": {},
-    "Lori Holt": {},
-    "Taylor Abel": {}
+    "Jasmine Hect": {
+      "orcid": "0000-0003-2562-2394",
+      "affiliations": [
+        {
+          "name": "University of Pittsburgh",
+          "identifier": "https://ror.org/01an3r305",
+          "scheme": "ROR"
+        }
+      ]
+    },
+    "Kyle Rupp": {
+      "orcid": "0000-0002-7105-3762",
+      "affiliations": [
+        {
+          "name": "University of Pittsburgh",
+          "identifier": "https://ror.org/01an3r305",
+          "scheme": "ROR"
+        }
+      ]
+    },
+    "Avniel Ghuman": {
+      "orcid": "0000-0003-1746-4656",
+      "affiliations": [
+        {
+          "name": "University of Pittsburgh",
+          "identifier": "https://ror.org/01an3r305",
+          "scheme": "ROR"
+        }
+      ]
+    },
+    "Lori Holt": {
+      "orcid": "0000-0002-8732-4977",
+      "affiliations": [
+        {
+          "name": "The University of Texas at Austin",
+          "identifier": "https://ror.org/00hj54h04",
+          "scheme": "ROR"
+        }
+      ]
+    },
+    "Taylor Abel": {
+      "orcid": "0000-0002-5089-460X",
+      "affiliations": [
+        {
+          "name": "University of Pittsburgh",
+          "identifier": "https://ror.org/01an3r305",
+          "scheme": "ROR"
+        },
+        {
+          "name": "Children's Hospital of Pittsburgh",
+          "identifier": "https://ror.org/03763ep67",
+          "scheme": "ROR"
+        }
+      ]
+    }
   },
   "keywords": [
-    {
-      "term": "iEEG"
-    },
     {
       "term": "intracranial EEG"
     },
@@ -30,23 +77,12 @@
       "term": "auditory cortex"
     },
     {
-      "term": "local field potential"
+      "term": "local field potentials"
     },
     {
-      "term": "Drug Resistant Epilepsy",
-      "subject_scheme": "MeSH"
-    },
-    {
-      "term": "synthetic voices"
-    },
-    {
-      "term": "natural sounds"
-    },
-    {
-      "term": "acoustic cues"
-    },
-    {
-      "term": "epilepsy monitoring"
+      "term": "Epilepsy",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
     }
   ],
   "related_identifiers": [
@@ -88,5 +124,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "13d8888651ae74bb61c95dd74a449c93aee6349115938e26ae3f9f4b843b97d6"
+  "source_hash": "49a0a874964975567e87d4bcf277a79e1f9e5a6b8f327dfb154ebc264c5b6bed"
 }
