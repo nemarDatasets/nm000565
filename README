@@ -71,7 +71,7 @@ Quoted verbatim from Hect et al. (2026), *Current Biology* (https://doi.org/10.1
 
 ## Citation and contact
 
-Hect et al. (2026); see the Zenodo record. "Hect et al. 2026 voice-likeness iEEG (derivative)". https://zenodo.org/records/20599001. This deposit is a signal-identical BIDS conversion of that release.
+Hect et al. (2026); see the Zenodo record. "Hect et al. 2026 voice-likeness iEEG (derivative)". https://zenodo.org/records/20599001. This deposit is a converted from upstream recordings BIDS conversion of that release.
 
 ## Conversion
 
@@ -84,7 +84,7 @@ Hect et al. (2026); see the Zenodo record. "Hect et al. 2026 voice-likeness iEEG
 
 ## At a glance
 
-- 42 participant(s) (42 distinct patient codes); 53 BrainVision derivative iEEG recording(s) (200 Hz); task(s): naturalsound, synthvoice (conversion is signal-identical; details in Conversion above).
+- 42 participant(s) (42 distinct patient codes); 53 BrainVision derivative iEEG recording(s) (200 Hz); task(s): naturalsound, synthvoice (conversion is converted from upstream recordings; details in Conversion above).
 
 ## Credits
 

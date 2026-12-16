@@ -15,7 +15,7 @@
     "https://doi.org/10.5281/zenodo.20599001"
   ],
   "EthicsApprovals": [
-    "University of Pittsburgh Institutional Review Board (UPMC IRB protocol STUDY20030060; UPMC Children's Hospital of Pittsburgh and UPMC Presbyterian University Hospital); written informed assent or consent from all participants or their guardians. Quoted from Hect et al. (2026), Current Biology, doi:10.1016/j.cub.2026.07.063, STAR Methods (Human participants—iEEG cohort): \"Neural recordings were obtained from 38 unique patient-participants ... at UPMC Children's Hospital of Pittsburgh (CHP; n = 29) and UPMC Presbyterian University Hospital (PUH; n = 9). ... Written informed assent or consent was obtained from all participants or their guardians. The study protocol was approved by the University of Pittsburgh Institutional Review Board (STUDY20030060).\""
+    "University of Pittsburgh Institutional Review Board (UPMC IRB protocol STUDY20030060; UPMC Children's Hospital of Pittsburgh and UPMC Presbyterian University Hospital); written informed assent or consent from all participants or their guardians. Quoted from Hect et al. (2026), Current Biology, doi:10.1016/j.cub.2026.07.063, STAR Methods (Human participants\u2014iEEG cohort): \"Neural recordings were obtained from 38 unique patient-participants ... at UPMC Children's Hospital of Pittsburgh (CHP; n = 29) and UPMC Presbyterian University Hospital (PUH; n = 9). ... Written informed assent or consent was obtained from all participants or their guardians. The study protocol was approved by the University of Pittsburgh Institutional Review Board (STUDY20030060).\""
   ],
   "GeneratedBy": [
     {
@@ -30,7 +30,8 @@
   "SourceDatasets": [
     {
       "DOI": "10.5281/zenodo.20599001",
-      "URL": "https://zenodo.org/records/20599001"
+      "URL": "https://zenodo.org/records/20599001",
+      "Version": "1"
     }
   ],
   "Version": "1.0.7"
