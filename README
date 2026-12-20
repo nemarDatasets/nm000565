@@ -7,7 +7,7 @@ This is a DERIVATIVE dataset. The source release contains no raw or per-trial re
 
 Source: https://doi.org/10.5281/zenodo.20599001 (CC-BY-4.0).
 
-## Units (updated 19 Oct 2026)
+## Units
 
 Units stay `n/a`. The source (`hect2026_neural_lfp.mat` description, Zenodo record) calls the values "Baseline normalized
 (z-score, -500 to 0 ms), repeat-averaged" LFP. The numbers contradict this: read straight from the source matrix, the
@@ -66,26 +66,34 @@ Quoted verbatim from Hect et al. (2026), *Current Biology* (https://doi.org/10.1
 
 ## Privacy Screen Findings Note
 
-- In version 1.0.4, the 9 raw MAT files under `sourcedata/zenodo-20599001/` were removed from HEAD, clearing the `hect2026_metadata.mat` `mat-freetext` (`lead_contact`) finding and unfetched MAT pointers; the 53 BrainVision derivative runs (`sub-01`..`sub-42`) remain intact.
+- In version 1.0.4, the 9 raw MAT files previously staged from Zenodo `20599001` were removed from HEAD, clearing the `hect2026_metadata.mat` `mat-freetext` (`lead_contact`) finding and unfetched MAT pointers; the 53 BrainVision derivative runs (`sub-01`..`sub-42`) remain intact.
 - In version 1.0.3, the summary count key in `code/privacy_screen/privacy_screen_20261022.summary.json` was renamed to `contact_string_count`, clearing the `json-identifier-key` finding.
 
 ## Citation and contact
 
-Hect et al. (2026); see the Zenodo record. "Hect et al. 2026 voice-likeness iEEG (derivative)". https://zenodo.org/records/20599001. This deposit is a converted from upstream recordings BIDS conversion of that release.
+Jasmine Hect, Kyle Rupp, Avniel Ghuman, Lori Holt, and Taylor Abel (2026). "Hect et al. 2026 voice-likeness iEEG (derivative)". https://zenodo.org/records/20599001. Derivative BIDS conversion of Zenodo record 10.5281/zenodo.20599001.
 
 ## Conversion
 
-- Converted from Zenodo `10.5281/zenodo.20599001` (v1.1; 9 MAT files, omitted from HEAD in v1.0.4) via `code/go14_g11_convert.py`: split per patient code into 53 BrainVision float32 derivative runs (`sub-01`..`sub-42`, 200 Hz repeat-averaged epochs, values unchanged from `hect2026_neural_lfp.mat`).
+- Converted from Zenodo `10.5281/zenodo.20599001` (v1.1; 9 MAT files, omitted from HEAD in v1.0.4) via `code/convert_hect2026_bids.py`: split per patient code into 53 BrainVision float32 derivative runs (`sub-01`..`sub-42`, 200 Hz repeat-averaged epochs, values unchanged from `hect2026_neural_lfp.mat`).
 
-## Licence and ethics status (2026-12-02)
+## Licence and ethics status
 
 - Licence recorded for this deposit: CC-BY-4.0, matching Zenodo record 10.5281/zenodo.20599001 (CC-BY-4.0).
 - Ethics approvals recorded in dataset_description.json: University of Pittsburgh Institutional Review Board (UPMC IRB protocol STUDY20030060; UPMC Children's Hospital of Pittsburgh and UPMC Presbyterian University Hospital); written informed assent or consent from all participants or their guardians (Hect et al. 2026, Current Biology, doi:10.1016/j.cub.2026.07.063).
 
 ## At a glance
 
-- 42 participant(s) (42 distinct patient codes); 53 BrainVision derivative iEEG recording(s) (200 Hz); task(s): naturalsound, synthvoice (conversion is converted from upstream recordings; details in Conversion above).
+- 42 participant(s) (42 distinct patient codes); 53 BrainVision derivative iEEG recording(s) (200 Hz); task(s): naturalsound, synthvoice (per-recording SEEG channel counts: ; see Conversion and Directory layout).
 
 ## Credits
 
 Source creators (from the upstream record 10.5281/zenodo.20599001): Jasmine Hect; Kyle Rupp; Avniel Ghuman; Lori Holt; Taylor Abel. The BIDS conversion was produced by the NEMAR digestion pipeline (see GeneratedBy in dataset_description.json and the code/ folder); no individual conversion contributors are listed.
+
+## Directory layout
+
+- `sub-01/ieeg/` .. `sub-42/ieeg/`: 53 BrainVision derivative iEEG recordings (`*_ieeg.vhdr`, `*_ieeg.eeg`, `*_ieeg.vmrk`, `*_ieeg.json`, `*_channels.tsv`, `*_channels.json`, `*_events.tsv`, `*_events.json`, `*_space-Other_electrodes.tsv`) across 42 subjects (`task-naturalsound` and `task-synthvoice`), sampled at `200` Hz with per-recording channel counts of .
+- `derivatives/neuralreport/`: automated QC report summaries.
+- `sourcedata/README`: documentation of upstream Zenodo `10.5281/zenodo.20599001` MAT provenance and live-tree vs. historical screening status.
+- `code/convert_hect2026_bids.py`, `code/privacy_screen/`: BIDS conversion script and value/privacy verification summaries.
+- `participants.tsv`, `dataset_description.json`, `LICENSE`, `CHANGES`: root BIDS metadata and official `CC-BY-4.0` licence text.

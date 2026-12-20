@@ -6,9 +6,9 @@ authors' order, with events.tsv (onset, stimulus index, rating). Values unchange
 Patient codes are replaced by sub-01..; the code map is NOT written into the tree."""
 import os, sys, json, shutil, hashlib
 import numpy as np, h5py
-R = "/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005"
-SRC = f"{R}/work/open500/src-generic-11/files"
-OUT = f"{R}/work/src-generic-11/bids"
+R = "<PATH_TO_DATA>"
+SRC = f"{R}<PATH_TO_DATA>"
+OUT = f"{R}<PATH_TO_DATA>"
 F = f"{SRC}/hect2026_neural_lfp.mat"; B = f"{SRC}/hect2026_behavioral.mat"
 FS = 200.0
 def strs(f, ds):
@@ -63,7 +63,7 @@ with h5py.File(F, "r") as f, h5py.File(B, "r") as b:
             names = [l if lab.count(l) == 1 and l not in ("", "n/a") else f"{l}_c{int(i)+1:04d}" for l, i in zip(lab, idx)]
             for n, pc in zip(names, par): elec.setdefault(s, {})[n] = pc
             with open(f"{d}/{stem}_ieeg.vhdr", "w") as h:
-                h.write("Brain Vision Data Exchange Header File Version 1.0\n; go14_g11_convert.py: Hect 2026 repeat-averaged z-scored LFP (derivative)\n"
+                h.write("Brain Vision Data Exchange Header File Version 1.0\n; convert_hect2026_bids.py: Hect 2026 repeat-averaged z-scored LFP (derivative)\n"
                         f"[Common Infos]\nCodepage=UTF-8\nDataFile={stem}_ieeg.eeg\nMarkerFile={stem}_ieeg.vmrk\nDataFormat=BINARY\n"
                         f"DataOrientation=MULTIPLEXED\nNumberOfChannels={idx.size}\nSamplingInterval={1e6/FS:g}\n[Binary Infos]\nBinaryFormat=IEEE_FLOAT_32\n[Channel Infos]\n")
                 for k, n in enumerate(names): h.write(f"Ch{k+1}={n},,1,n/a\n")
@@ -107,14 +107,14 @@ with h5py.File(F, "r") as f, h5py.File(B, "r") as b:
                   open(f"{d}/sub-{s}_space-Other_coordsystem.json", "w"), indent=2)
     with open(f"{OUT}/participants.tsv", "w") as h:
         h.write("participant_id\n" + "".join(f"sub-{s}\n" for s in sorted(sub.values())))
-json.dump({"Name": "s500-generic-11: Repeat-averaged intracranial LFP to synthetic voices and natural sounds (Hect et al., 2026, Current Biology) - derivative",
+json.dump({"Name": "Hect et al. 2026 voice-likeness iEEG (derivative)",
            "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-4.0",
-           "Authors": ["Hect et al. (2026); see the Zenodo record"],
+           "Authors": ["Jasmine Hect", "Kyle Rupp", "Avniel Ghuman", "Lori Holt", "Taylor Abel"],
            "HowToAcknowledge": "Cite Hect et al. (2026) Current Biology, 'Acoustic regularities define perceptual and cortical representations of voice-likeness', and Zenodo doi:10.5281/zenodo.20599001.",
            "ReferencesAndLinks": ["https://doi.org/10.5281/zenodo.20599001"],
            "EthicsApprovals": ["Collected under the source study's approval (see the article)"],
            "GeneratedBy": [{"Name": "Hect et al. 2026 preprocessing", "Description": rep["description"]},
-                           {"Name": "go14_g11_convert.py", "Description": "Per-patient split of the authors' matrices into BrainVision float32 epochs (values unchanged); code in code/."}],
+                           {"Name": "convert_hect2026_bids.py", "Description": "Per-patient split of the authors' matrices into BrainVision float32 epochs (values unchanged); code in code/."}],
            "SourceDatasets": [{"DOI": "doi:10.5281/zenodo.20599001", "URL": "https://zenodo.org/records/20599001"}]},
           open(f"{OUT}/dataset_description.json", "w"), indent=2)
 open(f"{OUT}/README", "w").write(
@@ -130,5 +130,5 @@ for fn in sorted(os.listdir(SRC)):
     os.link(f"{SRC}/{fn}", f"{OUT}/sourcedata/zenodo-20599001/{fn}")
 os.makedirs(f"{OUT}/code", exist_ok=True); shutil.copy(__file__, f"{OUT}/code/")
 open(f"{OUT}/.bidsignore", "w").write("sourcedata/\ncode/\n")
-json.dump(rep, open(f"{R}/work/src-generic-11/convert_report.json", "w"), indent=1)
+json.dump(rep, open(f"{R}<PATH_TO_DATA>", "w"), indent=1)
 print("DONE", json.dumps(rep)[:1500])

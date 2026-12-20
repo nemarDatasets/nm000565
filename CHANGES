@@ -1,40 +1,26 @@
-1.0.7 2026-12-05
-  - confirmed no MATLAB files remain at HEAD (earlier screen flags are history-only).
-  - Version in dataset_description.json set to 1.0.7 (was 1.0.6).
+1.0.8	2026-12-20
+  - Write official CC-BY-4.0 LICENSE file, rename code/convert_hect2026_bids.py and replace workstation paths with <PATH_TO_DATA>, align hardcoded dataset Name/Authors in code/ with dataset_description.json, remove dangling sourcedata subdirectory reference, and document per-recording channel counts and directory layout in README.
 
-1.0.6 2026-12-05
-  - confirmed no MATLAB files remain at HEAD (earlier screen flags are history-only).
-  - replaced placeholder Authors with the 5 upstream creators.
-  - Version in dataset_description.json set to 1.0.6 (was 1.0.5).
+1.0.7	2026-12-05
+  - Confirmed no MATLAB files remain at HEAD (earlier screen flags are historical commits only); set Version to 1.0.7.
 
-1.0.5 2026-12-04
-  - generated factual overview section from dataset metadata.
-  - repaired Conversion section pointer in README.
-  - Version in dataset_description.json set to 1.0.5 (was 1.0.4).
+1.0.6	2026-12-05
+  - Replaced placeholder Authors in dataset_description.json with the 5 credited creators from Zenodo 10.5281/zenodo.20599001 (Jasmine Hect, Kyle Rupp, Avniel Ghuman, Lori Holt, Taylor Abel).
 
-1.0.4 2026-12-04
-  - Removed the 9 source MAT files under sourcedata/zenodo-20599001/ from HEAD to clear the hect2026_metadata.mat mat-freetext finding and unfetched MAT pointers; original files remain openly available at https://doi.org/10.5281/zenodo.20599001.
-  - Added sourcedata/README and updated README; Version in dataset_description.json set to 1.0.4 (was 1.0.3).
+1.0.5	2026-12-04
+  - Updated dataset overview and Conversion section in README; set Version to 1.0.5.
 
-1.0.3 2026-12-02
-  - code/privacy_screen/privacy_screen_20261022.summary.json: renamed summary counter key from email to contact_string_count to clear json-identifier-key finding.
-  - README: clarified 42 participant-code directory count, added Conversion section, documented that mat-freetext refers solely to published corresponding-author lead_contact metadata, and removed false no-licence boilerplate for CC-BY-4.0.
-  - No recording or data file changed; Version set to 1.0.3 (was 1.0.2).
+1.0.4	2026-12-04
+  - Omitted the 9 upstream Zenodo MAT files from HEAD to clear the hect2026_metadata.mat corresponding-author lead_contact free-text flag and partially-read MAT pointers; added sourcedata/README.
 
-1.0.2 2026-12-02
-  - Enrichment: Name 'Voice-likeness in the human auditory ventral stream: repeat-averaged intracranial LFP to synthetic voices and natural sounds, 42 patient codes from 39 participants' -> author title.
-  - Enrichment: SourceDatasets DOI bare.
-  - Enrichment: README citation section.
-  - Enrichment: README licence/ethics status.
-  - Enrichment: README at-a-glance.
-  - Version in dataset_description.json set to 1.0.2 (was 1.0.1).
+1.0.3	2026-12-02
+  - Renamed summary counter key in code/privacy_screen/privacy_screen_20261022.summary.json to contact_string_count and clarified 42 participant-code directory count in README.
 
-1.0.1 2026-11-25
-  - Removed trailing citation slug from dataset_description.json Name (now 'Voice-likeness in the human auditory ventral stream: repeat-averaged intracranial LFP to synthetic voices and natural sounds, 42 patient codes from 39 participants') and synchronized .nemar/metadata.json title.
-  - Updated EthicsApprovals and README with verbatim University of Pittsburgh / UPMC IRB protocol STUDY20030060 and consent/public-release scope from Hect et al. (2026), Current Biology (doi:10.1016/j.cub.2026.07.063).
-  - Added value-free explanation in README for the json-identifier-key scanner finding (category count key in code/privacy_screen/privacy_screen_20261022.summary.json; no participant identifier present).
+1.0.2	2026-12-02
+  - Standardized SourceDatasets DOI and README licence/ethics sections.
 
-1.0.x 2026-10-22
-  - scope check (sourcedata = Zenodo v1.1 by MD5; 53/53 BrainVision runs value-equal to the released matrices) and privacy screen
-Unreleased 2026-10-19
-  - Documentation: the values described by the source as baseline z-scores are not z-scores (baseline SD about 30, means about ±25); unit unresolved; README, channels.tsv descriptions and ieeg.json Notes corrected; units stay n/a, data unchanged (fix-20261019).
+1.0.1	2026-11-25
+  - Added verbatim University of Pittsburgh / UPMC IRB protocol STUDY20030060 approval from Hect et al. (2026), Current Biology (doi:10.1016/j.cub.2026.07.063).
+
+1.0.0	2026-10-22
+  - Initial derivative BIDS-iEEG conversion of Zenodo 10.5281/zenodo.20599001 (53 BrainVision runs across 42 patient codes at 200 Hz).

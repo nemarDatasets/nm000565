@@ -23,7 +23,7 @@
       "Description": "Preprocessed iEEG LFP data. data_matrix: [nTimepoints x nChannels x nStimuli] at 200 Hz. Baseline normalized (z-score, -500 to 0 ms), repeat-averaged, and sorted by ascending voice-likeness rating."
     },
     {
-      "Name": "go14_g11_convert.py",
+      "Name": "convert_hect2026_bids.py",
       "Description": "Per-patient split of the authors' matrices into BrainVision float32 epochs (values unchanged); code in code/."
     }
   ],
@@ -34,5 +34,5 @@
       "Version": "1"
     }
   ],
-  "Version": "1.0.7"
+  "Version": "1.0.8"
 }
