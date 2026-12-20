@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Hect et al. 2026 voice-likeness iEEG (derivative)",
-  "description": "A BIDS derivative iEEG dataset of baseline-normalised, repeat-averaged local field potential responses (200 Hz) from epilepsy patients listening to synthetic voices and natural sounds. Epochs are sorted by ascending perceptual voice-likeness rating and split per patient from the authors' public Zenodo release. The dataset supports study of how acoustic regularities shape perceptual and cortical representations of voice-likeness. It contains no raw recordings. The unit of the stored values is unresolved: they are not verified z-scores or volts. The 42 patient codes in the release may correspond to about 38 unique individuals, because repeat implantations may have received distinct codes.",
-  "methods_description": "Intracranial EEG was recorded from patients undergoing clinical monitoring for drug-resistant epilepsy at two Pittsburgh hospitals. The authors' LFP was baseline-normalised (-500 to 0 ms), repeat-averaged, and sorted by voice-likeness rating for two tasks (synthetic voices and natural sounds). The matrices were then split per patient and written as BrainVision epochs with values unchanged.",
+  "description": "A BIDS derivative intracranial EEG (iEEG) dataset of preprocessed, repeat-averaged local field potentials recorded from epilepsy patients listening to synthetic voices and natural sounds. Epochs are sorted by perceptual voice-likeness rating and sampled at 200 Hz. They are split per patient from the authors' released Zenodo matrices, supporting study of how acoustic regularities shape cortical representations of voice-likeness. The stored values are baseline-normalised, but their units are unresolved.",
+  "methods_description": "Intracranial recordings were obtained from patients undergoing iEEG monitoring for drug-resistant epilepsy at two Pittsburgh hospitals. Local field potentials were baseline-normalised (-500 to 0 ms), averaged over repeats, and sorted by ascending voice-likeness rating at 200 Hz. The authors' pooled matrices were split per patient and stored as BrainVision float32 epochs with values unchanged.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -68,13 +68,7 @@
       "term": "iEEG"
     },
     {
-      "term": "intracranial EEG"
-    },
-    {
       "term": "voice perception"
-    },
-    {
-      "term": "speech perception"
     },
     {
       "term": "voice-likeness"
@@ -83,12 +77,15 @@
       "term": "auditory cortex"
     },
     {
-      "term": "local field potential"
+      "term": "local field potentials"
     },
     {
-      "term": "Epilepsy",
+      "term": "epilepsy"
+    },
+    {
+      "term": "Electrocorticography",
       "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
+      "value_uri": "http://id.nlm.nih.gov/mesh/D000069280"
     }
   ],
   "related_identifiers": [
@@ -132,5 +129,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "8ca4ebe17b00e3e4d04784e5c7f4146382c76f59830a7a9d844ccab737f9f3ed"
+  "source_hash": "f76f323daa89f8a30e4af7d4f9b91a82000f93f19d36d926aa7c6ef1b9628e0a"
 }
