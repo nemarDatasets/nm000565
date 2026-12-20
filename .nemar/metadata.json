@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Hect et al. 2026 voice-likeness iEEG (derivative)",
-  "description": "A BIDS derivative intracranial EEG dataset of preprocessed, repeat-averaged local field potentials recorded from patients undergoing epilepsy monitoring while they listened to synthetic voices and natural sounds. Responses are sorted by perceptual voice-likeness rating and split per patient code (42 codes, relabelled sub-01 to sub-42) from the authors' pooled matrices at 200 Hz. The associated paper reports 38 unique participants; the 42 codes likely reflect repeat implantations that received distinct codes, but the release does not confirm this. The data support analyses of how acoustic regularities relate to perceptual and cortical representations of voice-likeness. Raw recordings are not included, and the unit of the values is unresolved.",
-  "methods_description": "Intracranial recordings were obtained from patients undergoing clinical iEEG monitoring for drug-resistant epilepsy at two Pittsburgh hospitals. The authors baseline-normalized the LFP (-500 to 0 ms), averaged it over repeats, and sorted it by ascending voice-likeness rating at 200 Hz for two tasks (synthetic voices and natural sounds). The pooled matrices were split per patient and stored as BrainVision epochs with values unchanged.",
+  "title": "Data and code for \"Acoustic regularities define perceptual and cortical representations of voice-likeness\" (Hect et al., Current Biology, 2026)",
+  "description": "A BIDS derivative intracranial EEG (iEEG) dataset accompanying a study of how acoustic regularities define perceptual and cortical representations of voice-likeness. It contains baseline-normalised, repeat-averaged local field potentials at 200 Hz, split per patient (42 patient codes) and sorted by ascending voice-likeness rating, for synthetic-voice and natural-sound tasks. Raw recordings are withheld under IRB restrictions, and only the authors' preprocessed matrices are shared.",
+  "methods_description": "Neural recordings came from patients undergoing intracerebral monitoring for drug-resistant epilepsy. Local field potentials were baseline-normalised (-500 to 0 ms), averaged across repeats, sampled at 200 Hz, and sorted by voice-likeness rating. The authors' matrices were then split per patient and stored as BrainVision float32 epochs, with one epoch per stimulus.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -80,21 +80,12 @@
       "term": "local field potentials"
     },
     {
-      "term": "synthetic voices"
-    },
-    {
-      "term": "natural sounds"
-    },
-    {
-      "term": "acoustic cues"
-    },
-    {
-      "term": "intracranial EEG"
-    },
-    {
       "term": "Epilepsy",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
+    },
+    {
+      "term": "natural sounds"
     }
   ],
   "related_identifiers": [
@@ -138,5 +129,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "6610f4cdfc00379ac7bfe2468f1f423f051ec8ec3946f7e536daa6277be8b80f"
+  "source_hash": "bc448606d0e44af86f3e042f7d84c303b50c04f8815d2e6ee714b9b05d524d36"
 }
