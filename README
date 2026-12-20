@@ -51,7 +51,7 @@ HowToAcknowledge.
 
 This dataset contains no raw iEEG. The Zenodo record 10.5281/zenodo.20599001 (version 1.1) withholds the raw recordings under IRB restrictions and releases only preprocessed data; this dataset contains only files from that public release and files derived from them:
 
-- `sourcedata/zenodo-20599001/`: raw MAT files are omitted from HEAD in v1.0.4 (see `sourcedata/README`) and remain openly hosted on Zenodo (`10.5281/zenodo.20599001`, v1.1, CC-BY-4.0).
+- `Zenodo record 20599001 `: raw MAT files are omitted from HEAD in v1.0.4 (see `sourcedata/README`) and remain openly hosted on Zenodo (`10.5281/zenodo.20599001`, v1.1, CC-BY-4.0).
 - the 53 BrainVision runs (`sub-*/ieeg/*_ieeg.eeg`): each is a per-patient-code slice of the released preprocessed matrices `lfp_gsp/data_matrix` (synthetic voices) and `lfp_vl/data_matrix` (natural sounds) in `hect2026_neural_lfp.mat`, i.e. baseline-normalised, repeat-averaged responses at 200 Hz, one epoch per stimulus. All 53 runs were checked value by value against the released matrix (stored float64 values cast to float32): 53 of 53 equal. BrainVision is only the container; these are not continuous or raw recordings.
 
 The authorisation for sharing is the authors' public release of these exact preprocessed files on Zenodo under CC-BY-4.0 (see Licence evidence); consent and IRB terms are those stated by the authors in the record and the article. Evidence: `code/privacy_screen/scope_check.json`.
