@@ -107,7 +107,7 @@ with h5py.File(F, "r") as f, h5py.File(B, "r") as b:
                   open(f"{d}/sub-{s}_space-Other_coordsystem.json", "w"), indent=2)
     with open(f"{OUT}/participants.tsv", "w") as h:
         h.write("participant_id\n" + "".join(f"sub-{s}\n" for s in sorted(sub.values())))
-json.dump({"Name": "Hect et al. 2026 voice-likeness iEEG (derivative)",
+json.dump({"Name": "Data and code for \"Acoustic regularities define perceptual and cortical representations of voice-likeness\" (Hect et al., Current Biology, 2026)",
            "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-4.0",
            "Authors": ["Jasmine Hect", "Kyle Rupp", "Avniel Ghuman", "Lori Holt", "Taylor Abel"],
            "HowToAcknowledge": "Cite Hect et al. (2026) Current Biology, 'Acoustic regularities define perceptual and cortical representations of voice-likeness', and Zenodo doi:10.5281/zenodo.20599001.",
@@ -118,7 +118,7 @@ json.dump({"Name": "Hect et al. 2026 voice-likeness iEEG (derivative)",
            "SourceDatasets": [{"DOI": "doi:10.5281/zenodo.20599001", "URL": "https://zenodo.org/records/20599001"}]},
           open(f"{OUT}/dataset_description.json", "w"), indent=2)
 open(f"{OUT}/README", "w").write(
-    "# Hect et al. 2026 voice-likeness iEEG (derivative)\n\nThis is a DERIVATIVE dataset. The source release contains no raw or per-trial recordings: "
+    "# Data and code for \"Acoustic regularities define perceptual and cortical representations of voice-likeness\" (Hect et al., Current Biology, 2026)\n\nThis is a DERIVATIVE dataset. The source release contains no raw or per-trial recordings: "
     "only baseline-normalised (z-score, -500 to 0 ms), repeat-averaged LFP at 200 Hz, sorted by ascending voice-likeness rating, "
     "for two tasks (synthvoice = synthetic voices 'gsp', naturalsound = natural sounds 'vl'), channels pooled across patients. "
     f"Here the matrices are split per patient ({rep['n_patients']} patients, relabelled sub-01..; source codes not kept). Each epoch in a run is one "

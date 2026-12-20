@@ -1,8 +1,8 @@
-# Hect et al. 2026 voice-likeness iEEG (derivative)
+# Data and code for "Acoustic regularities define perceptual and cortical representations of voice-likeness" (Hect et al., Current Biology, 2026)
 
 ## What this dataset is
 
-BIDS (derivative) iEEG dataset: Hect et al. 2026 voice-likeness iEEG (derivative). This deposit contains 42 participant(s); 53 iEEG recording(s); task(s): naturalsound, synthvoice. Source record: https://zenodo.org/records/20599001.
+BIDS (derivative) iEEG dataset: Data and code for "Acoustic regularities define perceptual and cortical representations of voice-likeness" (Hect et al., Current Biology, 2026). This deposit contains 42 participant(s); 53 iEEG recording(s); task(s): naturalsound, synthvoice. Source record: https://zenodo.org/records/20599001.
 This is a DERIVATIVE dataset. The source release contains no raw or per-trial recordings: only baseline-normalised (z-score, -500 to 0 ms), repeat-averaged LFP at 200 Hz, sorted by ascending voice-likeness rating, for two tasks (synthvoice = synthetic voices 'gsp', naturalsound = natural sounds 'vl'), channels pooled across patients. Here the matrices are split per patient (42 patients, relabelled sub-01..; source codes not kept). Each epoch in a run is one stimulus's average; events.tsv gives its onset, rank and the voice-likeness rating. The source describes the values as baseline z-scores, but they do not behave like z-scores (see 'Units' below): their unit is unresolved and they are NOT stated voltages; do not count these files as recording hours. Channel ROI labels and hemisphere flags come from the source file. Original MAT files are available at Zenodo (https://doi.org/10.5281/zenodo.20599001) and were removed from HEAD in v1.0.4 so the deposit carries no unscreened MATLAB files or lead_contact string.
 
 Source: https://doi.org/10.5281/zenodo.20599001 (CC-BY-4.0).
@@ -71,7 +71,7 @@ Quoted verbatim from Hect et al. (2026), *Current Biology* (https://doi.org/10.1
 
 ## Citation and contact
 
-Jasmine Hect, Kyle Rupp, Avniel Ghuman, Lori Holt, and Taylor Abel (2026). "Hect et al. 2026 voice-likeness iEEG (derivative)". https://zenodo.org/records/20599001. Derivative BIDS conversion of Zenodo record 10.5281/zenodo.20599001.
+Jasmine Hect, Kyle Rupp, Avniel Ghuman, Lori Holt, and Taylor Abel (2026). "Data and code for "Acoustic regularities define perceptual and cortical representations of voice-likeness" (Hect et al., Current Biology, 2026)". https://zenodo.org/records/20599001. Derivative BIDS conversion of Zenodo record 10.5281/zenodo.20599001.
 
 ## Conversion
 

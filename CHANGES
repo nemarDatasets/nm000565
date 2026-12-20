@@ -1,3 +1,6 @@
+1.0.9	2026-12-20
+  - Align dataset_description.json Name, README H1, and code/convert_hect2026_bids.py verbatim with upstream Zenodo 10.5281/zenodo.20599001 title.
+
 1.0.8	2026-12-20
   - Write official CC-BY-4.0 LICENSE file, rename code/convert_hect2026_bids.py and replace workstation paths with <PATH_TO_DATA>, align hardcoded dataset Name/Authors in code/ with dataset_description.json, remove dangling sourcedata subdirectory reference, and document per-recording channel counts and directory layout in README.
 
