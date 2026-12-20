@@ -1,4 +1,4 @@
-"""generic-11 (Hect et al. 2026, Zenodo 20599001, CC-BY-4.0) -> BIDS-iEEG DERIVATIVE. Voyager Job only.
+"""generic-11 (Hect et al. 2026, Zenodo 20599001, CC-BY-4.0) -> BIDS-iEEG DERIVATIVE. batch conversion environment only.
 Source: hect2026_neural_lfp.mat = baseline-normalised (z-score, -500..0 ms), repeat-AVERAGED, rating-sorted LFP at 200 Hz,
 [nTimepoints x nChannels x nStimuli] per task (gsp = synthetic voices, vl = natural sounds), channels pooled over patients.
 Output: one BrainVision float32 run per patient x task; each stimulus average is one epoch of nT samples, concatenated in the
@@ -7,8 +7,8 @@ Patient codes are replaced by sub-01..; the code map is NOT written into the tre
 import os, sys, json, shutil, hashlib
 import numpy as np, h5py
 R = "<PATH_TO_DATA>"
-SRC = f"{R}<PATH_TO_DATA>"
-OUT = f"{R}<PATH_TO_DATA>"
+SRC = f"{R}/workdir"
+OUT = f"{R}/workdir"
 F = f"{SRC}/hect2026_neural_lfp.mat"; B = f"{SRC}/hect2026_behavioral.mat"
 FS = 200.0
 def strs(f, ds):
@@ -130,5 +130,5 @@ for fn in sorted(os.listdir(SRC)):
     os.link(f"{SRC}/{fn}", f"{OUT}/sourcedata/zenodo-20599001/{fn}")
 os.makedirs(f"{OUT}/code", exist_ok=True); shutil.copy(__file__, f"{OUT}/code/")
 open(f"{OUT}/.bidsignore", "w").write("sourcedata/\ncode/\n")
-json.dump(rep, open(f"{R}<PATH_TO_DATA>", "w"), indent=1)
+json.dump(rep, open(f"{R}/workdir", "w"), indent=1)
 print("DONE", json.dumps(rep)[:1500])
