@@ -107,7 +107,7 @@ with h5py.File(F, "r") as f, h5py.File(B, "r") as b:
                   open(f"{d}/sub-{s}_space-Other_coordsystem.json", "w"), indent=2)
     with open(f"{OUT}/participants.tsv", "w") as h:
         h.write("participant_id\n" + "".join(f"sub-{s}\n" for s in sorted(sub.values())))
-json.dump({"Name": "Data and code for \"Acoustic regularities define perceptual and cortical representations of voice-likeness\" (Hect et al., Current Biology, 2026)",
+json.dump({'Name': 'Data and code for "Acoustic regularities define perceptual and cortical representations of voice-likeness" (Hect et al., Current Biology, 2026)',
            "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-4.0",
            "Authors": ["Jasmine Hect", "Kyle Rupp", "Avniel Ghuman", "Lori Holt", "Taylor Abel"],
            "HowToAcknowledge": "Cite Hect et al. (2026) Current Biology, 'Acoustic regularities define perceptual and cortical representations of voice-likeness', and Zenodo doi:10.5281/zenodo.20599001.",
