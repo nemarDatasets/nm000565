@@ -1,5 +1,7 @@
 # Data and code for "Acoustic regularities define perceptual and cortical representations of voice-likeness" (Hect et al., Current Biology, 2026)
 
+The original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about sourcedata/ describe earlier versions.
+
 ## What this dataset is
 
 BIDS (derivative) iEEG dataset: Data and code for "Acoustic regularities define perceptual and cortical representations of voice-likeness" (Hect et al., Current Biology, 2026). This deposit contains 42 participant(s); 53 iEEG recording(s); task(s): naturalsound, synthvoice. Source record: https://zenodo.org/records/20599001.

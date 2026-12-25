@@ -1,4 +1,0 @@
-# Sourcedata inventory for nm000565
-
-- Upstream record: Zenodo `10.5281/zenodo.20599001` (v1.1, `CC-BY-4.0`), `https://zenodo.org/records/20599001`.
-- Only this `sourcedata/README` note is retained under `sourcedata/`. The 9 upstream MATLAB `.mat` files (`hect2026_acoustic.mat`, `hect2026_behavioral.mat`, `hect2026_lme.mat`, `hect2026_metadata.mat`, `hect2026_neural_lfp.mat`, `hect2026_results_acneural.mat`, `hect2026_results_roi.mat`, `hect2026_results_singlechan.mat`, `hect2026_results_timedomain.mat`) were verified value-by-value against the 53 BrainVision runs (`code/privacy_screen/scope_check.json`) and omitted from HEAD in v1.0.4 so no partially-read MATLAB objects or published corresponding-author `lead_contact` metadata strings remain in the live tree.
