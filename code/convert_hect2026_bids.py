@@ -2,13 +2,11 @@
 Source: hect2026_neural_lfp.mat = baseline-normalised (z-score, -500..0 ms), repeat-AVERAGED, rating-sorted LFP at 200 Hz,
 [nTimepoints x nChannels x nStimuli] per task (gsp = synthetic voices, vl = natural sounds), channels pooled over patients.
 Output: one BrainVision float32 run per patient x task; each stimulus average is one epoch of nT samples, concatenated in the
-authors' order, with events.tsv (onset, stimulus index, rating). Values unchanged (float64 -> float32). Units: z-score.
+authors' order, with events.tsv (onset, stimulus index, rating). Values unchanged (float64 -> float32). Scale unresolved.
 Patient codes are replaced by sub-01..; the code map is NOT written into the tree."""
 import os, sys, json, shutil, hashlib
 import numpy as np, h5py
-R = "<PATH_TO_DATA>"
-SRC = f"{R}/workdir"
-OUT = f"{R}/workdir"
+SRC, OUT = sys.argv[1:3]  # unpacked source and a new output directory
 F = f"{SRC}/hect2026_neural_lfp.mat"; B = f"{SRC}/hect2026_behavioral.mat"
 FS = 200.0
 def strs(f, ds):
@@ -21,7 +19,6 @@ def strs(f, ds):
     return out, a.shape
 def txt(f, k):
     v = f[k][()]; return "".join(chr(int(c)) for c in np.ravel(v, order="F") if c)
-if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
 rep = {"tasks": {}}
 with h5py.File(F, "r") as f, h5py.File(B, "r") as b:
@@ -41,7 +38,7 @@ with h5py.File(F, "r") as f, h5py.File(B, "r") as b:
         pts_all |= set(pt)
         print(tk, "pt", len(pt), "roi", roi.shape, "t", t.shape, t[:2], t[-1], "rating", None if rating is None else rating.shape, flush=True)
     sub = {p: "%02d" % (i + 1) for i, p in enumerate(sorted(pts_all))}
-    rep["n_patients"] = len(sub)
+    rep["n_codes"] = len(sub)
     elec = {}   # sub -> {contact: parcel}
     for tk, (label, pt, roi, t, isL, keep, rating) in tasks.items():
         D = f[f"lfp_{tk}/data_matrix"]            # h5 order: [nStim, nChan, nT]
@@ -74,7 +71,7 @@ with h5py.File(F, "r") as f, h5py.File(B, "r") as b:
                 h.write("name\ttype\tunits\tlow_cutoff\thigh_cutoff\tsampling_frequency\tstatus\tstatus_description\themisphere\thcpex_parcel\tdescription\n")
                 for k, i in enumerate(idx):
                     h.write(f"{names[k]}\tSEEG\tn/a\tn/a\tn/a\t{FS:g}\t{'good' if keep[i] else 'bad'}\t{'n/a' if keep[i] else 'excluded by the authors (kp_chans=0)'}\t"
-                            f"{'L' if isL[i] else 'R'}\t{par[k]}\tz-scored repeat-averaged LFP (unitless z-score; source column {int(i)+1})\n")
+                            f"{'L' if isL[i] else 'R'}\t{par[k]}\tz-scored repeat-averaged LFP (scale unresolved; source column {int(i)+1})\n")
             json.dump({"hemisphere": {"Description": "Hemisphere flag from the source variable is_L_* (L = left, R = right)."},
                        "hcpex_parcel": {"Description": "Parcel label per contact from the source chan_roi_matrix (second row), as released by the authors."}},
                       open(f"{d}/{stem}_channels.json", "w"), indent=2)
@@ -88,11 +85,11 @@ with h5py.File(F, "r") as f, h5py.File(B, "r") as b:
                     rv = "n/a" if rating is None or k >= rating.size else f"{rating[k]:.6g}"
                     h.write(f"{k*nT/FS:.6f}\t{nT/FS:.6f}\tstimulus_average\t{k+1}\t{rv}\t{t[0]:.4f}\n")
             json.dump({"TaskName": label, "SamplingFrequency": FS, "PowerLineFrequency": "n/a", "SoftwareFilters": "n/a",
-                       "iEEGReference": "n/a", "RecordingType": "epoched", "EpochLength": nT / FS,
+                       "Manufacturer": "Ripple", "ManufacturersModelName": "Grapevine Nomad R02000", "iEEGReference": "Common average across remaining channels after rejection, before epoch averaging", "RecordingType": "epoched", "EpochLength": nT / FS,
                        "RecordingDuration": nS * nT / FS, "SEEGChannelCount": int(idx.size), "ECOGChannelCount": 0,
                        "Notes": "DERIVATIVE, not raw data: " + rep["description"] + " Each epoch = one stimulus's repeat-average "
                                 f"({nT} samples, {t[0]:g}..{t[-1]:g} s rel. stimulus per the source 't' vector), stimuli in the authors' "
-                                "rating-sorted order. Values are unitless z-scores (n/a units in channels.tsv)."},
+                                "rating-sorted order. Units unresolved (n/a in channels.tsv)."},
                       open(f"{d}/{stem}_ieeg.json", "w"), indent=2)
         del X
     for s, cm in elec.items():
@@ -107,28 +104,10 @@ with h5py.File(F, "r") as f, h5py.File(B, "r") as b:
                   open(f"{d}/sub-{s}_space-Other_coordsystem.json", "w"), indent=2)
     with open(f"{OUT}/participants.tsv", "w") as h:
         h.write("participant_id\n" + "".join(f"sub-{s}\n" for s in sorted(sub.values())))
-json.dump({'Name': 'Data and code for "Acoustic regularities define perceptual and cortical representations of voice-likeness" (Hect et al., Current Biology, 2026)',
-           "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-4.0",
-           "Authors": ["Jasmine Hect", "Kyle Rupp", "Avniel Ghuman", "Lori Holt", "Taylor Abel"],
-           "HowToAcknowledge": "Cite Hect et al. (2026) Current Biology, 'Acoustic regularities define perceptual and cortical representations of voice-likeness', and Zenodo doi:10.5281/zenodo.20599001.",
-           "ReferencesAndLinks": ["https://doi.org/10.5281/zenodo.20599001"],
-           "EthicsApprovals": ["Collected under the source study's approval (see the article)"],
-           "GeneratedBy": [{"Name": "Hect et al. 2026 preprocessing", "Description": rep["description"]},
-                           {"Name": "convert_hect2026_bids.py", "Description": "Per-patient split of the authors' matrices into BrainVision float32 epochs (values unchanged); code in code/."}],
-           "SourceDatasets": [{"DOI": "doi:10.5281/zenodo.20599001", "URL": "https://zenodo.org/records/20599001"}]},
-          open(f"{OUT}/dataset_description.json", "w"), indent=2)
-open(f"{OUT}/README", "w").write(
-    "# Data and code for \"Acoustic regularities define perceptual and cortical representations of voice-likeness\" (Hect et al., Current Biology, 2026)\n\nThis is a DERIVATIVE dataset. The source release contains no raw or per-trial recordings: "
-    "only baseline-normalised (z-score, -500 to 0 ms), repeat-averaged LFP at 200 Hz, sorted by ascending voice-likeness rating, "
-    "for two tasks (synthvoice = synthetic voices 'gsp', naturalsound = natural sounds 'vl'), channels pooled across patients. "
-    f"Here the matrices are split per patient ({rep['n_patients']} patients, relabelled sub-01..; source codes not kept). Each epoch in a run is one "
-    "stimulus's average; events.tsv gives its onset, rank and the voice-likeness rating. Values are unitless z-scores and are NOT "
-    "voltages; do not count these files as recording hours. Channel ROI labels and hemisphere flags come from the source file. "
-    "Original MAT files are in sourcedata/.\n\nSource: https://doi.org/10.5281/zenodo.20599001 (CC-BY-4.0).\n")
-os.makedirs(f"{OUT}/sourcedata/zenodo-20599001", exist_ok=True)
-for fn in sorted(os.listdir(SRC)):
-    os.link(f"{SRC}/{fn}", f"{OUT}/sourcedata/zenodo-20599001/{fn}")
-os.makedirs(f"{OUT}/code", exist_ok=True); shutil.copy(__file__, f"{OUT}/code/")
-open(f"{OUT}/.bidsignore", "w").write("sourcedata/\ncode/\n")
-json.dump(rep, open(f"{R}/workdir", "w"), indent=1)
-print("DONE", json.dumps(rep)[:1500])
+# Use the release metadata and review it if the inputs or participant counts change.
+from pathlib import Path
+release = Path(__file__).resolve().parents[1]
+for name in ("dataset_description.json", "README.md", "participants.json", "LICENSE"):
+    shutil.copyfile(release / name, Path(OUT) / name)
+os.makedirs(f"{OUT}/code", exist_ok=True)
+shutil.copy(__file__, f"{OUT}/code/")

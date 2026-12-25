@@ -1,0 +1,5 @@
+{
+  "participant_id": {
+    "Description": "Local label for one distinct matrix code across tasks. The release does not establish one code per person."
+  }
+}

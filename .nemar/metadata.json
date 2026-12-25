@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Data and code for \"Acoustic regularities define perceptual and cortical representations of voice-likeness\" (Hect et al., Current Biology, 2026)",
-  "description": "Derivative intracranial EEG (iEEG) dataset accompanying a study of how acoustic regularities shape perceptual and cortical representations of voice-likeness. It provides baseline-normalised, repeat-averaged local field potentials at 200 Hz, split per patient and sorted by ascending voice-likeness rating, for synthetic voices and natural sounds. The data come from patients undergoing intracranial monitoring for drug-resistant epilepsy, and include channel ROI labels and hemisphere flags. No raw recordings are included.",
-  "methods_description": "Patients undergoing clinical iEEG monitoring for drug-resistant epilepsy listened to synthetic voices and natural sounds that had been rated for voice-likeness. Local field potentials were baseline normalised (-500 to 0 ms), averaged over repeats, and sampled at 200 Hz, with one averaged epoch per stimulus. The authors' pooled matrices were split per patient and stored in BrainVision format, with values unchanged.",
+  "description": "Derivative iEEG responses to natural sounds and synthetic voices. The release has 53 runs under 42 source codes. These codes cannot be equated with distinct individuals.",
+  "methods_description": "Common-average referenced, repeat-averaged local field potentials downsampled from 1000 Hz to 200 Hz and sorted by voice-likeness. The scale of the released values is unresolved.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {

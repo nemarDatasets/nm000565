@@ -10,29 +10,30 @@
     "Lori Holt",
     "Taylor Abel"
   ],
-  "HowToAcknowledge": "Cite Hect et al. (2026) Current Biology, 'Acoustic regularities define perceptual and cortical representations of voice-likeness', and Zenodo doi:10.5281/zenodo.20599001.",
+  "HowToAcknowledge": "Cite Hect et al., Zenodo 1.1 (10.5281/zenodo.20599001) and the associated Current Biology article (10.1016/j.cub.2026.07.063).",
   "ReferencesAndLinks": [
-    "https://doi.org/10.5281/zenodo.20599001"
+    "https://zenodo.org/records/20599001",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13595310/"
   ],
   "EthicsApprovals": [
-    "University of Pittsburgh Institutional Review Board (UPMC IRB protocol STUDY20030060; UPMC Children's Hospital of Pittsburgh and UPMC Presbyterian University Hospital); written informed assent or consent from all participants or their guardians. Quoted from Hect et al. (2026), Current Biology, doi:10.1016/j.cub.2026.07.063, STAR Methods (Human participants\u2014iEEG cohort): \"Neural recordings were obtained from 38 unique patient-participants ... at UPMC Children's Hospital of Pittsburgh (CHP; n = 29) and UPMC Presbyterian University Hospital (PUH; n = 9). ... Written informed assent or consent was obtained from all participants or their guardians. The study protocol was approved by the University of Pittsburgh Institutional Review Board (STUDY20030060).\""
+    "The study protocol was approved by the University of Pittsburgh Institutional Review Board (STUDY20030060)."
   ],
   "GeneratedBy": [
     {
       "Name": "Hect et al. 2026 preprocessing",
-      "Description": "Preprocessed iEEG LFP data. data_matrix: [nTimepoints x nChannels x nStimuli] at 200 Hz. Baseline normalized (z-score, -500 to 0 ms), repeat-averaged, and sorted by ascending voice-likeness rating."
+      "Description": "Common-average referenced, repeat-averaged local field potentials downsampled from 1000 Hz to 200 Hz and sorted by voice-likeness. The scale of the released values is unresolved."
     },
     {
       "Name": "convert_hect2026_bids.py",
-      "Description": "Per-patient split of the authors' matrices into BrainVision float32 epochs (values unchanged); code in code/."
+      "Description": "Split matrices by source code and task and cast samples to BrainVision float32. See code/convert_hect2026_bids.py."
     }
   ],
   "SourceDatasets": [
     {
       "DOI": "10.5281/zenodo.20599001",
       "URL": "https://zenodo.org/records/20599001",
-      "Version": "1"
+      "Version": "1.1"
     }
   ],
-  "Version": "1.0.9"
+  "Version": "1.0.10"
 }

@@ -1,0 +1,36 @@
+# Data and code for "Acoustic regularities define perceptual and cortical representations of voice-likeness" (Hect et al., Current Biology, 2026)
+
+This derivative iEEG dataset contains 53 BrainVision runs of repeat-averaged local field potentials from two auditory n-back tasks. It contains no raw recordings or individual trials.
+
+## Source
+
+[Jasmine Hect, Kyle Rupp, Avniel Ghuman, Lori Holt and Taylor Abel, Zenodo version 1.1](https://zenodo.org/records/20599001), DOI [10.5281/zenodo.20599001](https://doi.org/10.5281/zenodo.20599001), CC-BY-4.0. These five authors created the source release. The separate BIDS conversion is documented in `code/convert_hect2026_bids.py`. The associated paper is [Voice perception reflects graded sensitivity to acoustic cues along the auditory hierarchy](https://doi.org/10.1016/j.cub.2026.07.063).
+
+## Scope and participant counts
+
+The conversion used the neural matrices in `hect2026_neural_lfp.mat` and group stimulus ratings in `hect2026_behavioral.mat`. It excludes individual listener records, the other seven source files and the original MATLAB containers. Raw clinical recordings remain restricted.
+
+The 42 rows in `participants.tsv` represent distinct matrix codes. There are 36 natural-sound codes and 17 synthetic-voice codes, with 11 shared across tasks. Zenodo reports 39 participants. The paper reports 38 unique participants and 10 who completed both tasks. The sources provide no key to reconcile these counts. Do not use the 42 labels as independent individuals or infer which codes belong together.
+
+## Acquisition and conversion
+
+The study used a Ripple Grapevine Nomad R02000 at 1000 Hz. The authors applied a common average reference after channel rejection. The deposited responses are at 200 Hz. Each run contains 6 to 163 SEEG channels. The channel tables retain the source inclusion flags. The natural and synthetic tasks have 2,779 and 1,234 channel entries respectively, with 644 marked good in each task. A bad status denotes exclusion by the source analysis.
+
+- `task-naturalsound` corresponds to the natural sounds matrix (vl), with 144 averages of 2.805 seconds per run.
+- `task-synthvoice` corresponds to the synthetic voices matrix (gsp), with 250 averages of 3.805 seconds per run.
+
+The conversion concatenates averages in ascending rating order. Event onsets mark epoch starts. The event tables give stimulus rank, group rating and the epoch offset relative to stimulus presentation. The sum of epoch lengths does not measure recording time.
+
+## Units
+
+The source describes baseline normalization to z-scores over the 500 ms before stimulus onset. Across channel and stimulus pairs, the median standard deviation over that interval (excluding time zero) is 23.82 for natural sounds and 28.60 for synthetic voices. These values are inconsistent with the expected scale of repeat-averaged z-scores. The conversion casts values to float32 without rescaling. Units remain `n/a`. Avoid interpreting the values as volts or standard deviations.
+
+## Privacy and history
+
+The current tree has 53 BrainVision signal files with 53 header and 53 marker files and no MATLAB files. Nine MATLAB objects occur in earlier commits. The historical free-text finding concerns the lead contact field in the metadata file. The earlier server scan reported four partially read MATLAB objects. Reconstructing all 53 signals and 53 headers from the pinned neural matrix and channel tables reproduced their SHA-256 checksums. The reports under `code/privacy_screen/` describe the earlier conversion and its comparison against the source.
+
+## Ethics
+
+The [study methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC13595310/) state the following.
+
+> The study protocol was approved by the University of Pittsburgh Institutional Review Board (STUDY20030060).

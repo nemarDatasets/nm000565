@@ -1,3 +1,6 @@
+1.0.10	2026-12-25
+	- Pin Zenodo 1.1, distinguish matrix codes from people and document the historical MATLAB finding. Correct acquisition details and quote the study approval. Regenerate NeuralReport for all 53 runs.
+
 1.0.9	2026-12-20
   - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
   - Align dataset_description.json Name, README H1, and code/convert_hect2026_bids.py verbatim with upstream Zenodo 10.5281/zenodo.20599001 title.
