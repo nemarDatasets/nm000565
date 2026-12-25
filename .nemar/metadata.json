@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Data and code for \"Acoustic regularities define perceptual and cortical representations of voice-likeness\" (Hect et al., Current Biology, 2026)",
-  "description": "Derivative iEEG responses to natural sounds and synthetic voices. The release has 53 runs under 42 source codes. These codes cannot be equated with distinct individuals.",
-  "methods_description": "Common-average referenced, repeat-averaged local field potentials downsampled from 1000 Hz to 200 Hz and sorted by voice-likeness. The scale of the released values is unresolved.",
+  "description": "A BIDS-formatted derivative intracranial EEG (sEEG) dataset of repeat-averaged local field potentials recorded from epilepsy patients during two auditory n-back tasks, one with natural sounds and one with synthetic voices. Responses are sorted by perceptual voice-likeness ratings to study how acoustic regularities shape perceptual and cortical representations of voice-likeness. It contains 53 BrainVision runs and no raw recordings or individual trials.",
+  "methods_description": "Recordings used a Ripple Grapevine Nomad R02000 system sampled at 1000 Hz, with a common average reference applied after channel rejection. Averaged responses were downsampled to 200 Hz and sorted by group stimulus rating. Epochs were 2.805 s (natural sounds, 144 averages) and 3.805 s (synthetic voices, 250 averages). Values were cast to float32 BrainVision without rescaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -68,10 +68,10 @@
       "term": "intracranial EEG"
     },
     {
-      "term": "voice perception"
+      "term": "stereo-EEG"
     },
     {
-      "term": "voice-likeness"
+      "term": "voice perception"
     },
     {
       "term": "auditory cortex"
@@ -80,9 +80,7 @@
       "term": "local field potentials"
     },
     {
-      "term": "Epilepsy",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
+      "term": "n-back task"
     }
   ],
   "related_identifiers": [
@@ -126,5 +124,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "4d51e33c87a79f5d399a6b8626aca3064db076fec85012123cffd2f4a8f7580b"
+  "source_hash": "fa2e8e45b508d5736fe9a7c70a7af1bdf52cdae6523856527b33e444e1dcddb2"
 }
