@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Data and code for \"Acoustic regularities define perceptual and cortical representations of voice-likeness\" (Hect et al., Current Biology, 2026)",
-  "description": "A BIDS derivative intracranial EEG (iEEG) dataset accompanying a study of how acoustic regularities define perceptual and cortical representations of voice-likeness. It contains baseline-normalised, repeat-averaged local field potentials at 200 Hz, split per patient (42 patient codes) and sorted by ascending voice-likeness rating, for synthetic-voice and natural-sound tasks. Raw recordings are withheld under IRB restrictions, and only the authors' preprocessed matrices are shared.",
-  "methods_description": "Neural recordings came from patients undergoing intracerebral monitoring for drug-resistant epilepsy. Local field potentials were baseline-normalised (-500 to 0 ms), averaged across repeats, sampled at 200 Hz, and sorted by voice-likeness rating. The authors' matrices were then split per patient and stored as BrainVision float32 epochs, with one epoch per stimulus.",
+  "description": "Derivative intracranial EEG (iEEG) dataset accompanying a study of how acoustic regularities shape perceptual and cortical representations of voice-likeness. It provides baseline-normalised, repeat-averaged local field potentials at 200 Hz, split per patient and sorted by ascending voice-likeness rating, for synthetic voices and natural sounds. The data come from patients undergoing intracranial monitoring for drug-resistant epilepsy, and include channel ROI labels and hemisphere flags. No raw recordings are included.",
+  "methods_description": "Patients undergoing clinical iEEG monitoring for drug-resistant epilepsy listened to synthetic voices and natural sounds that had been rated for voice-likeness. Local field potentials were baseline normalised (-500 to 0 ms), averaged over repeats, and sampled at 200 Hz, with one averaged epoch per stimulus. The authors' pooled matrices were split per patient and stored in BrainVision format, with values unchanged.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -65,7 +65,7 @@
   },
   "keywords": [
     {
-      "term": "iEEG"
+      "term": "intracranial EEG"
     },
     {
       "term": "voice perception"
@@ -83,9 +83,6 @@
       "term": "Epilepsy",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
-    },
-    {
-      "term": "natural sounds"
     }
   ],
   "related_identifiers": [
@@ -129,5 +126,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "bc448606d0e44af86f3e042f7d84c303b50c04f8815d2e6ee714b9b05d524d36"
+  "source_hash": "4d51e33c87a79f5d399a6b8626aca3064db076fec85012123cffd2f4a8f7580b"
 }
