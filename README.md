@@ -34,3 +34,7 @@ The current tree has 53 BrainVision signal files with 53 header and 53 marker fi
 The [study methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC13595310/) state the following.
 
 > The study protocol was approved by the University of Pittsburgh Institutional Review Board (STUDY20030060).
+
+## Directory layout
+
+The root participant table and JSON dictionary describe the labels used in the subject folders. Each `sub-*/ieeg/` directory groups the BrainVision signal (.eeg), header (.vhdr) and marker (.vmrk) files with their recording metadata, channel and event tables, and electrode information. Conversion scripts are in `code/`. The QC report and its summary are in `derivatives/neuralreport/`.
