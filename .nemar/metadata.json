@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Data and code for \"Acoustic regularities define perceptual and cortical representations of voice-likeness\" (Hect et al., Current Biology, 2026)",
-  "description": "A BIDS-formatted derivative intracranial EEG (sEEG) dataset of repeat-averaged local field potentials recorded from epilepsy patients during two auditory n-back tasks, one with natural sounds and one with synthetic voices. Responses are sorted by perceptual voice-likeness ratings to study how acoustic regularities shape perceptual and cortical representations of voice-likeness. It contains 53 BrainVision runs and no raw recordings or individual trials.",
-  "methods_description": "Recordings used a Ripple Grapevine Nomad R02000 system sampled at 1000 Hz, with a common average reference applied after channel rejection. Averaged responses were downsampled to 200 Hz and sorted by group stimulus rating. Epochs were 2.805 s (natural sounds, 144 averages) and 3.805 s (synthetic voices, 250 averages). Values were cast to float32 BrainVision without rescaling.",
+  "description": "A BIDS derivative intracranial EEG (sEEG) dataset of repeat-averaged local field potentials recorded from neurosurgical patients performing two auditory n-back tasks, one with natural sounds and one with synthetic voices. Responses are common-average referenced, downsampled to 200 Hz and ordered by group-rated voice-likeness. It supports study of how acoustic regularities shape perceptual and cortical representations of voice-likeness. It contains no raw recordings or individual trials.",
+  "methods_description": "Recordings used a Ripple Grapevine Nomad R02000 system at 1000 Hz with sEEG contacts. A common average reference was applied after channel rejection. Responses were repeat-averaged, downsampled to 200 Hz, ordered by group voice-likeness rating, and converted to BrainVision float32 format. The natural sound task has 144 averages per run and the synthetic voice task has 250.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -124,5 +124,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "fa2e8e45b508d5736fe9a7c70a7af1bdf52cdae6523856527b33e444e1dcddb2"
+  "source_hash": "abe46dc519cb37a6498d6d976212ab1493f60e65c3c302b15e028f532f285603"
 }
