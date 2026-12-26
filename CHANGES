@@ -1,3 +1,7 @@
+1.0.11	2026-12-26
+	- Correct the interpretation of channel flags in the tables, dictionaries and converter. Report contact overlap across tasks separately from signal quality and refresh NeuralReport.
+	- Distinguish current BrainVision files from historical MATLAB objects and document the source of the contact field and differences in cohort counts.
+
 1.0.10	2026-12-25
 	- Document the BIDS directory layout for this revision.
 	- Pin Zenodo 1.1, distinguish matrix codes from people and document the historical MATLAB finding. Correct acquisition details and quote the study approval. Regenerate NeuralReport for all 53 runs.

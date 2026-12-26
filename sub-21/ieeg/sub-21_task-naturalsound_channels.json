@@ -4,5 +4,12 @@
   },
   "hcpex_parcel": {
     "Description": "Parcel label per contact from the source chan_roi_matrix (second row), as released by the authors."
+  },
+  "shared_across_tasks": {
+    "Description": "Source kp_chans flag for matching a contact across the two tasks within a matrix code. This flag does not measure signal quality.",
+    "Levels": {
+      "1": "Present in both tasks",
+      "0": "Present in one task"
+    }
   }
 }

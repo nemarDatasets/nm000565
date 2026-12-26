@@ -10,11 +10,13 @@ This derivative iEEG dataset contains 53 BrainVision runs of repeat-averaged loc
 
 The conversion used the neural matrices in `hect2026_neural_lfp.mat` and group stimulus ratings in `hect2026_behavioral.mat`. It excludes individual listener records, the other seven source files and the original MATLAB containers. Raw clinical recordings remain restricted.
 
-The 42 rows in `participants.tsv` represent distinct matrix codes. There are 36 natural-sound codes and 17 synthetic-voice codes, with 11 shared across tasks. Zenodo reports 39 participants. The paper reports 38 unique participants and 10 who completed both tasks. The sources provide no key to reconcile these counts. Do not use the 42 labels as independent individuals or infer which codes belong together.
+The 42 rows in `participants.tsv` represent distinct matrix codes. There are 36 natural-sound codes and 17 synthetic-voice codes, with 11 shared across tasks. Zenodo reports 39 participants. The paper’s sample size section reports 38 participants. Figure 1 lists 33 for natural sounds and 16 for synthetic voices, including 10 who completed both tasks. These counts do not establish which matrix codes correspond to the same person. Do not use the 42 labels as independent individuals or infer which codes belong together.
 
 ## Acquisition and conversion
 
-The study used a Ripple Grapevine Nomad R02000 at 1000 Hz. The authors applied a common average reference after channel rejection. The deposited responses are at 200 Hz. Each run contains 6 to 163 SEEG channels. The channel tables retain the source inclusion flags. The natural and synthetic tasks have 2,779 and 1,234 channel entries respectively, with 644 marked good in each task. A bad status denotes exclusion by the source analysis.
+The study used a Ripple Grapevine Nomad R02000 at 1000 Hz. The authors applied a common average reference after channel rejection. The deposited responses are at 200 Hz. Each run contains 6 to 163 SEEG channels. The natural and synthetic tasks have 2,779 and 1,234 channel entries respectively.
+
+The [authors’ analysis script](https://github.com/pbe-lab/Codeshare_Hect2026/blob/333bd1050d3442fb3f20dc37efe3915dff2d777a/hect2026_shareable.m#L419-L445) compares contact labels within matrix codes across tasks. The channel tables store the resulting `kp_vl_chans` and `kp_gsp_chans` flags as `shared_across_tasks`. A value of 1 marks a contact present in both tasks (644 per task across 11 codes). A value of 0 marks a contact present in one task (2,135 natural and 590 synthetic). Earlier versions incorrectly marked these 2,725 entries as bad. The flags provide no measure of signal quality.
 
 - `task-naturalsound` corresponds to the natural sounds matrix (vl), with 144 averages of 2.805 seconds per run.
 - `task-synthvoice` corresponds to the synthetic voices matrix (gsp), with 250 averages of 3.805 seconds per run.
@@ -27,7 +29,7 @@ The source describes baseline normalization to z-scores over the 500 ms before s
 
 ## Privacy and history
 
-The current tree has 53 BrainVision signal files with 53 header and 53 marker files and no MATLAB files. Nine MATLAB objects occur in earlier commits. The historical free-text finding concerns the lead contact field in the metadata file. The earlier server scan reported four partially read MATLAB objects. Reconstructing all 53 signals and 53 headers from the pinned neural matrix and channel tables reproduced their SHA-256 checksums. The reports under `code/privacy_screen/` describe the earlier conversion and its comparison against the source.
+The current tree contains 572 tracked files, including 53 BrainVision signal files, 53 headers and 53 marker files. It contains no MATLAB files. All nine MATLAB files belong to earlier commits. The historical free-text finding comes from the `lead_contact` field in `hect2026_metadata.mat`. That file matches the Zenodo checksum and the field identifies a credited creator. The earlier server scan also reported four partially read objects. The conversion retains averaged signals, channel metadata and group ratings without copying the contact field or individual listener responses into the BIDS files. Reconstructing all 53 signals and 53 headers from the pinned neural matrix and channel tables reproduced their SHA-256 checksums. The reports under `code/privacy_screen/` describe the earlier conversion and its comparison against the source.
 
 ## Ethics
 

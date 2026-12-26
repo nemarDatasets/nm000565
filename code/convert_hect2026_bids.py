@@ -1,8 +1,8 @@
 """generic-11 (Hect et al. 2026, Zenodo 20599001, CC-BY-4.0) -> BIDS-iEEG DERIVATIVE. batch conversion environment only.
 Source: hect2026_neural_lfp.mat = baseline-normalised (z-score, -500..0 ms), repeat-AVERAGED, rating-sorted LFP at 200 Hz,
 [nTimepoints x nChannels x nStimuli] per task (gsp = synthetic voices, vl = natural sounds), channels pooled over patients.
-Output: one BrainVision float32 run per patient x task; each stimulus average is one epoch of nT samples, concatenated in the
-authors' order, with events.tsv (onset, stimulus index, rating). Values unchanged (float64 -> float32). Scale unresolved.
+Output: one BrainVision float32 run per matrix code x task; each stimulus average is one epoch of nT samples, concatenated in the
+authors' order, with events.tsv (onset, stimulus index, rating). Cast to float32 without rescaling. Scale unresolved.
 Patient codes are replaced by sub-01..; the code map is NOT written into the tree."""
 import os, sys, json, shutil, hashlib
 import numpy as np, h5py
@@ -68,11 +68,12 @@ with h5py.File(F, "r") as f, h5py.File(B, "r") as b:
                 h.write(f"Brain Vision Data Exchange Marker File, Version 1.0\n[Common Infos]\nCodepage=UTF-8\nDataFile={stem}_ieeg.eeg\n[Marker Infos]\n")
                 for k in range(nS): h.write(f"Mk{k+1}=Stimulus,S{k+1},{k*nT+1},1,0\n")
             with open(f"{d}/{stem}_channels.tsv", "w") as h:
-                h.write("name\ttype\tunits\tlow_cutoff\thigh_cutoff\tsampling_frequency\tstatus\tstatus_description\themisphere\thcpex_parcel\tdescription\n")
+                h.write("name\ttype\tunits\tlow_cutoff\thigh_cutoff\tsampling_frequency\tshared_across_tasks\themisphere\thcpex_parcel\tdescription\n")
                 for k, i in enumerate(idx):
-                    h.write(f"{names[k]}\tSEEG\tn/a\tn/a\tn/a\t{FS:g}\t{'good' if keep[i] else 'bad'}\t{'n/a' if keep[i] else 'excluded by the authors (kp_chans=0)'}\t"
-                            f"{'L' if isL[i] else 'R'}\t{par[k]}\tz-scored repeat-averaged LFP (scale unresolved; source column {int(i)+1})\n")
-            json.dump({"hemisphere": {"Description": "Hemisphere flag from the source variable is_L_* (L = left, R = right)."},
+                    h.write(f"{names[k]}\tSEEG\tn/a\tn/a\tn/a\t{FS:g}\t{keep[i]}\t"
+                            f"{'L' if isL[i] else 'R'}\t{par[k]}\trepeat-averaged LFP (scale unresolved; source column {int(i)+1})\n")
+            json.dump({"shared_across_tasks": {'Description': 'Source kp_chans flag for matching a contact across the two tasks within a matrix code. This flag does not measure signal quality.', 'Levels': {'1': 'Present in both tasks', '0': 'Present in one task'}},
+                       "hemisphere": {"Description": "Hemisphere flag from the source variable is_L_* (L = left, R = right)."},
                        "hcpex_parcel": {"Description": "Parcel label per contact from the source chan_roi_matrix (second row), as released by the authors."}},
                       open(f"{d}/{stem}_channels.json", "w"), indent=2)
             json.dump({"stimulus_rank": {"Description": "Position of the stimulus in the authors' ascending voice-likeness order."},
