@@ -1,3 +1,5 @@
+[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000565-blue)](https://doi.org/10.82901/nemar.nm000565)
+
 # Data and code for "Acoustic regularities define perceptual and cortical representations of voice-likeness" (Hect et al., Current Biology, 2026)
 
 This derivative iEEG dataset contains 53 BrainVision runs of repeat-averaged local field potentials from two auditory n-back tasks. It contains no raw recordings or individual trials.
