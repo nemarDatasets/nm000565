@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Data and code for \"Acoustic regularities define perceptual and cortical representations of voice-likeness\" (Hect et al., Current Biology, 2026)",
-  "description": "A BIDS derivative intracranial EEG (sEEG) dataset of repeat-averaged local field potentials recorded from neurosurgical patients performing two auditory n-back tasks, one with natural sounds and one with synthetic voices. Responses are common-average referenced, downsampled to 200 Hz and ordered by group-rated voice-likeness. It supports study of how acoustic regularities shape perceptual and cortical representations of voice-likeness. It contains no raw recordings or individual trials.",
-  "methods_description": "Recordings used a Ripple Grapevine Nomad R02000 system at 1000 Hz with sEEG contacts. A common average reference was applied after channel rejection. Responses were repeat-averaged, downsampled to 200 Hz, ordered by group voice-likeness rating, and converted to BrainVision float32 format. The natural sound task has 144 averages per run and the synthetic voice task has 250.",
+  "description": "A derivative intracranial EEG (stereo-EEG) dataset of repeat-averaged local field potentials recorded during two auditory n-back tasks, one using natural sounds and one using synthetic voices. Responses are common-average referenced, downsampled to 200 Hz, and ordered by group-rated voice-likeness, supporting study of how acoustic regularities shape perceptual and cortical representations of voice-likeness. It contains 53 BrainVision runs with channel metadata and group ratings, but no raw recordings or individual trials.",
+  "methods_description": "SEEG was recorded with a Ripple Grapevine Nomad at 1000 Hz. After channel rejection a common average reference was applied, and repeat-averaged responses were downsampled to 200 Hz. Averages were concatenated in ascending voice-likeness rating order (144 averages for natural sounds, 250 for synthetic voices) and converted to BrainVision float32 format.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -65,7 +65,7 @@
   },
   "keywords": [
     {
-      "term": "intracranial EEG"
+      "term": "iEEG"
     },
     {
       "term": "stereo-EEG"
@@ -111,7 +111,7 @@
     "ieeg"
   ],
   "sizes": [
-    "3.95 GB (114 files)"
+    "1.71 GB (107 files)"
   ],
   "formats": [
     ".eeg",
@@ -124,5 +124,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "abe46dc519cb37a6498d6d976212ab1493f60e65c3c302b15e028f532f285603"
+  "source_hash": "7f6b09727c3091580bbb45be211cfbf1a71f32343d61e20f251f32bbfa8fb7be"
 }
